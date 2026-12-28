@@ -14,8 +14,9 @@ const COLORS = [
   { name: "fioletowy", hex: "#a855f7", emoji: "🟪", text: "Inspiracja. W lutym wpadniesz na naprawdę dobry pomysł." },
 ];
 
+// The rendered wheel (art/brazylia.py) has its segments in this COLORS order,
+// clockwise from 12 o'clock. Keep both in sync.
 const SEG = 360 / COLORS.length;
-const gradient = `conic-gradient(${COLORS.map((c, i) => `${c.hex} ${i * SEG}deg ${(i + 1) * SEG}deg`).join(",")})`;
 
 export const Brazylia = ({ rng, onDone }: StationProps) => {
   const [fate] = useState(() => {
@@ -48,16 +49,20 @@ export const Brazylia = ({ rng, onDone }: StationProps) => {
     <div className="flex flex-col items-center gap-6 w-full">
       <p className="text-center text-sky-50">Jaki kolor bielizny zapewni ci szczęście w 2027?</p>
       <div className="relative w-72 h-72">
-        <div className="absolute left-1/2 -top-3 -translate-x-1/2 z-10 w-0 h-0 border-x-[14px] border-x-transparent border-t-[26px] border-t-amber-300 drop-shadow-lg" />
-        <div
-          className="w-full h-full rounded-full border-8 border-amber-200/80 shadow-[0_0_40px_rgba(251,191,36,0.3)]"
+        <div className="absolute left-1/2 -top-3 -translate-x-1/2 z-10 w-0 h-0 border-x-[14px] border-x-transparent border-t-[26px] border-t-white drop-shadow-[0_0_6px_rgba(120,200,255,0.9)]" />
+        <img
+          src="/art/brazylia-wheel.webp"
+          alt="Koło kolorów"
+          width={288}
+          height={288}
+          draggable={false}
+          className="w-full h-full select-none drop-shadow-[0_0_30px_rgba(80,190,255,0.25)]"
           style={{
-            background: gradient,
             transform: `rotate(${spun ? fate.rotation : 0}deg)`,
             transition: "transform 4.2s cubic-bezier(0.15, 0.85, 0.25, 1)",
           }}
         />
-        <div className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-indigo-950 border-4 border-amber-200 flex items-center justify-center text-2xl">
+        <div className="!absolute inset-0 m-auto w-16 h-16 aero-glass !rounded-full flex items-center justify-center text-2xl">
           🩲
         </div>
       </div>
