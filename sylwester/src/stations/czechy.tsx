@@ -65,7 +65,7 @@ export const Czechy = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <p className="text-center text-indigo-100">Przekrój jabłko w poprzek. Gwiazdka czy krzyżyk?</p>
+      <p className="text-center text-sky-50">Przekrój jabłko w poprzek. Gwiazdka czy krzyżyk?</p>
       <div
         className="relative w-64 h-64 touch-none"
         onPointerDown={(e) => (startX.current = e.clientX)}
@@ -102,13 +102,13 @@ export const Czechy = ({ rng, onDone }: StationProps) => {
       {!cut ? (
         <>
           <Hint>Przeciągnij palcem w poprzek jabłka 🔪</Hint>
-          <button onClick={doCut} className="text-sm text-indigo-300 underline">
+          <button onClick={doCut} className="text-sm text-sky-300 underline">
             albo stuknij tutaj
           </button>
         </>
       ) : (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-3">
-          <p className="text-3xl font-black text-amber-100">{VERDICTS[core].headline}</p>
+          <p className="text-3xl font-bold aero-title">{VERDICTS[core].headline}</p>
           <PrimaryButton onClick={() => onDone(VERDICTS[core])}>Odbierz winogrono</PrimaryButton>
         </div>
       )}

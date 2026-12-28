@@ -46,7 +46,7 @@ export const Brazylia = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <p className="text-center text-indigo-100">Jaki kolor bielizny zapewni ci szczęście w 2027?</p>
+      <p className="text-center text-sky-50">Jaki kolor bielizny zapewni ci szczęście w 2027?</p>
       <div className="relative w-72 h-72">
         <div className="absolute left-1/2 -top-3 -translate-x-1/2 z-10 w-0 h-0 border-x-[14px] border-x-transparent border-t-[26px] border-t-amber-300 drop-shadow-lg" />
         <div
@@ -65,12 +65,12 @@ export const Brazylia = ({ rng, onDone }: StationProps) => {
       {!spun && <ActionButton onClick={spin}>Zakręć kołem</ActionButton>}
       {landed && (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-4">
-          <p className="text-sm uppercase tracking-widest text-amber-300">Twój kolor na 2027</p>
-          <p className="text-4xl font-black uppercase" style={{ color: color.hex }}>
+          <p className="aero-label">Twój kolor na 2027</p>
+          <p className="text-4xl font-bold [text-shadow:0_0_14px_rgba(255,255,255,0.35)]" style={{ color: color.hex }}>
             {color.name}
           </p>
-          <p className="text-indigo-100">{color.text.split(".")[0]}.</p>
-          <p className="text-sm text-indigo-200/80">
+          <p className="text-sky-50">{color.text.split(".")[0]}.</p>
+          <p className="text-sm text-sky-200/80">
             Jeśli masz go dziś na sobie, działa od razu. Jeśli nie, nikt nie będzie sprawdzał. 😇
           </p>
           <PrimaryButton

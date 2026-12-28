@@ -101,7 +101,7 @@ export const Filipiny = ({ onDone }: StationProps) => {
       {phase === "ready" && (
         <>
           <div className="text-8xl animate-float">🦘</div>
-          <p className="text-indigo-100">
+          <p className="text-sky-50">
             Trzymaj telefon <b>mocno</b> w dłoni. Po odliczaniu skacz najwyżej, jak umiesz! Telefon zmierzy, ile czasu
             spędzisz w powietrzu.
           </p>
@@ -111,15 +111,15 @@ export const Filipiny = ({ onDone }: StationProps) => {
           </SecondaryButton>
         </>
       )}
-      {phase === "countdown" && <div className="text-9xl font-black text-amber-200 animate-pulse">{count}</div>}
-      {phase === "jump" && <div className="text-7xl font-black text-amber-300 animate-bounce">SKACZ!</div>}
+      {phase === "countdown" && <div className="text-9xl font-bold aero-title animate-pulse">{count}</div>}
+      {phase === "jump" && <div className="text-7xl font-bold aero-title animate-bounce">SKACZ!</div>}
       {phase === "taps" && (
         <>
-          <p className="text-indigo-100">Stukaj jak najszybciej przez 4 sekundy. Każde stuknięcie to podskok!</p>
+          <p className="text-sky-50">Stukaj jak najszybciej przez 4 sekundy. Każde stuknięcie to podskok!</p>
           <button
             onClick={tap}
             disabled={phase !== "taps"}
-            className="w-48 h-48 rounded-full bg-linear-to-b from-amber-300 to-amber-600 text-indigo-950 text-5xl font-black active:scale-90 transition-transform shadow-[0_0_40px_rgba(251,191,36,0.4)]"
+            className="aero-btn aero-btn-aqua w-48 h-48 !p-0 text-5xl active:scale-90"
           >
             {taps}
           </button>
@@ -128,10 +128,10 @@ export const Filipiny = ({ onDone }: StationProps) => {
       )}
       {phase === "result" && (
         <div className="flex flex-col items-center gap-3 animate-fade-in-up">
-          <p className="text-sm uppercase tracking-widest text-amber-300">Wysokość skoku</p>
-          <p className="text-6xl font-black text-amber-100">{cm} cm</p>
-          <p className="text-indigo-100">
-            Prognoza wzrostu na 2027: <b className="text-amber-200">+{growth} cm</b>
+          <p className="aero-label">Wysokość skoku</p>
+          <p className="text-6xl font-bold aero-title">{cm} cm</p>
+          <p className="text-sky-50">
+            Prognoza wzrostu na 2027: <b className="text-sky-100">+{growth} cm</b>
           </p>
           <PrimaryButton
             onClick={() => onDone({ emoji: "🦘", headline: `+${growth} cm w 2027`, text: tier(cm) })}

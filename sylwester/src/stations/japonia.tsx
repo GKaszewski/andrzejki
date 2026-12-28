@@ -164,7 +164,7 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
 
           {level.bad && phase === "slip" ? (
             <>
-              <p className="text-center text-indigo-100">
+              <p className="text-center text-sky-50">
                 Ups. Zgodnie z tradycją przywiąż złą wróżbę do sznura, a pech zostanie tutaj.
               </p>
               <ActionButton

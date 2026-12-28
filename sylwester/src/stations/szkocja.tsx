@@ -42,7 +42,7 @@ export const Szkocja = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <p className="text-center text-indigo-100">
+      <p className="text-center text-sky-50">
         Dziś to ty jesteś „first footem”. Zadanie jest w kopercie.
       </p>
       <button
@@ -60,23 +60,23 @@ export const Szkocja = ({ rng, onDone }: StationProps) => {
         >
           <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl bg-linear-to-br from-emerald-900 to-blue-950 border-4 border-amber-300/60 flex flex-col items-center justify-center gap-3 shadow-2xl">
             <span className="text-7xl">🚪</span>
-            <span className="text-amber-200 font-bold tracking-widest uppercase">Tajna misja</span>
-            <span className="text-xs text-indigo-200">stuknij, aby otworzyć</span>
+            <span className="text-sky-100 text-lg font-bold">Tajna misja</span>
+            <span className="text-xs text-sky-200">stuknij, aby otworzyć</span>
           </div>
           <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl bg-[#fffbeb] text-stone-800 p-6 flex flex-col justify-center gap-4 text-left shadow-2xl">
             <p>
-              <span className="text-xs uppercase tracking-widest text-emerald-800 font-bold">Znajdź</span>
+              <span className="text-xs uppercase tracking-wider text-emerald-800 font-bold">Znajdź</span>
               <br />
               <span className="text-lg font-semibold">{fate.target}</span>
             </p>
             <p>
-              <span className="text-xs uppercase tracking-widest text-emerald-800 font-bold">Wręcz</span>
+              <span className="text-xs uppercase tracking-wider text-emerald-800 font-bold">Wręcz</span>
               <br />
               <span className="text-lg font-semibold">{fate.gift[0]}</span>
               <span className="text-sm text-stone-500"> ({fate.gift[1]})</span>
             </p>
             <p>
-              <span className="text-xs uppercase tracking-widest text-emerald-800 font-bold">I powiedz</span>
+              <span className="text-xs uppercase tracking-wider text-emerald-800 font-bold">I powiedz</span>
               <br />
               <span className="text-xl font-black">„Happy Hogmanay!”</span>
             </p>

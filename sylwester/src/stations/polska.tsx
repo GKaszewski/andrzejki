@@ -42,7 +42,7 @@ export const Polska = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <p className="text-center text-indigo-100">
+      <p className="text-center text-sky-50">
         Od 314 roku Lewiatan leży skuty trzema pieczęciami papieża Sylwestra. Sprawdź, czy wytrzymają rok 2027.
       </p>
       <div className="relative w-full h-56 rounded-2xl bg-[radial-gradient(circle_at_50%_70%,#3b0764,#020617)] border border-purple-500/30 overflow-hidden flex items-center justify-center">
@@ -55,7 +55,7 @@ export const Polska = ({ rng, onDone }: StationProps) => {
         >
           🐉
         </span>
-        {cracked === 0 && <span className="absolute top-8 right-16 text-indigo-200/70 animate-pulse">z z z</span>}
+        {cracked === 0 && <span className="absolute top-8 right-16 text-sky-200/70 animate-pulse">z z z</span>}
         {allChecked && fate.broken === 3 && <div className="absolute inset-0 bg-red-600/30 animate-pulse" />}
       </div>
       <div className="flex gap-4">
@@ -80,7 +80,7 @@ export const Polska = ({ rng, onDone }: StationProps) => {
         <Hint>Stuknij każdą pieczęć ({checked}/3)</Hint>
       ) : (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-3">
-          <p className="text-2xl font-black text-amber-100">{verdict.headline}</p>
+          <p className="text-2xl font-bold aero-title">{verdict.headline}</p>
           <PrimaryButton onClick={() => onDone(verdict)}>Odbierz winogrono</PrimaryButton>
         </div>
       )}

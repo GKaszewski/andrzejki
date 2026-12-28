@@ -66,7 +66,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
     <div className="flex flex-col items-center gap-5 w-full">
       {phase === "write" && (
         <>
-          <p className="text-center text-indigo-100">
+          <p className="text-center text-sky-50">
             Co zostawiasz w 2026? Wpisz to i przypnij do kukły starego roku.
             Nikt tego nie zobaczy, bo za chwilę spłonie.
           </p>
@@ -141,7 +141,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
               🏃
             </span>
           </div>
-          <p className="text-center text-indigo-100">
+          <p className="text-center text-sky-50">
             Kukła spłonęła. W Ekwadorze przeskakuje się teraz nad ogniem, żeby zostawić stary rok za sobą. Skacz!
           </p>
           <ActionButton onClick={jump}>

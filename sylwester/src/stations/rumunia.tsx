@@ -69,7 +69,7 @@ export const Rumunia = ({ rng, onDone }: StationProps) => {
     <div className="flex flex-col items-center gap-6 w-full">
       {phase === "listen" ? (
         <>
-          <p className="text-center text-indigo-100">
+          <p className="text-center text-sky-50">
             Jest noc sylwestrowa. Zwierzęta właśnie zaczynają mówić. Przyłóż ucho i nasłuchuj…
           </p>
           <button
@@ -102,7 +102,7 @@ export const Rumunia = ({ rng, onDone }: StationProps) => {
       {(phase === "warn" || phase === "knock") && (
         <div className="flex flex-col items-center gap-4 animate-fade-in-up text-center">
           <p className="text-red-300 font-bold">⚠️ Uwaga! Kto usłyszy mówiące zwierzęta, ściąga na siebie pecha.</p>
-          <p className="text-indigo-100">
+          <p className="text-sky-50">
             Odczynienie: zapukaj 3 razy w niemalowane drewno. Albo przynajmniej w ten ekran.
           </p>
           <ActionButton onClick={knock}>Puk! ({knocks}/3) 🪵</ActionButton>

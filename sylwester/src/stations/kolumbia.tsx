@@ -63,7 +63,7 @@ export const Kolumbia = ({ rng, onDone }: StationProps) => {
     <div className="flex flex-col items-center gap-6 w-full">
       {!done ? (
         <>
-          <p className="text-center text-indigo-100">
+          <p className="text-center text-sky-50">
             Złap walizkę i obiegnij kwartał! Stukaj jak najszybciej.
           </p>
           <button onClick={run} className="relative w-64 h-64 rounded-xl">
@@ -81,15 +81,15 @@ export const Kolumbia = ({ rng, onDone }: StationProps) => {
             </span>
           </button>
           <div className="w-64 h-2 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full bg-amber-300 transition-all" style={{ width: `${(steps / LAPS) * 100}%` }} />
+            <div className="h-full bg-linear-to-b from-sky-200 to-sky-500 transition-all" style={{ width: `${(steps / LAPS) * 100}%` }} />
           </div>
           <Hint>Stukaj w kwartał!</Hint>
         </>
       ) : (
         <div className="flex flex-col items-center gap-6 animate-fade-in-up w-full">
-          <p className="text-amber-200 font-bold">Okrążenie zaliczone! Twój bilet:</p>
+          <p className="text-sky-100 font-bold">Okrążenie zaliczone! Twój bilet:</p>
           <div className="relative w-full rounded-xl bg-[#fffbeb] text-stone-800 shadow-2xl overflow-hidden rotate-[-2deg]">
-            <div className="bg-amber-500 text-indigo-950 px-4 py-2 font-black tracking-widest flex justify-between">
+            <div className="bg-amber-500 text-indigo-950 px-4 py-2 font-black tracking-wider flex justify-between">
               <span>BOARDING PASS</span>
               <span>✈ 2027</span>
             </div>

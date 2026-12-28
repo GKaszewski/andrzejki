@@ -69,7 +69,7 @@ export const Dania = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <p className="text-center text-indigo-100">
+      <p className="text-center text-sky-50">
         Wyobraź sobie drzwi swoich przyjaciół. Teraz roztrzaskaj o nie talerz.
       </p>
       <div className="relative w-64 h-64">
@@ -103,8 +103,8 @@ export const Dania = ({ rng, onDone }: StationProps) => {
         <Hint>Stukaj w talerz! ({taps}/{TAPS})</Hint>
       ) : (
         <div className="relative z-10 text-center animate-fade-in-up flex flex-col items-center gap-3 mt-10">
-          <p className="text-sm uppercase tracking-widest text-amber-300">Skorup pod drzwiami</p>
-          <p className="text-6xl font-black text-amber-100 tabular-nums">{shown}</p>
+          <p className="aero-label">Skorup pod drzwiami</p>
+          <p className="text-6xl font-bold aero-title tabular-nums">{shown}</p>
           {shown === fate.count && (
             <PrimaryButton
               onClick={() =>

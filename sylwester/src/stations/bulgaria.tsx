@@ -25,12 +25,12 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
       <div className="text-7xl animate-float">🌿</div>
       {!recited ? (
         <>
-          <p className="text-center text-indigo-100">
+          <p className="text-center text-sky-50">
             Weź swoją „surwaczkę” (łyżka, gałązka, zwinięta serwetka, cokolwiek). Znajdź kogoś, delikatnie poklep go
             po plecach i wyrecytuj na głos:
           </p>
           <Card className="text-center">
-            <p className="whitespace-pre-line text-xl font-serif italic leading-relaxed text-amber-50">
+            <p className="whitespace-pre-line text-xl font-serif italic leading-relaxed text-sky-50">
               {fate.blessing}
             </p>
           </Card>
@@ -46,8 +46,8 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
         </>
       ) : (
         <div className="flex flex-col items-center gap-4 animate-fade-in-up text-center">
-          <p className="text-2xl font-bold text-amber-100">Brawo! 👏</p>
-          <p className="text-indigo-100">
+          <p className="text-2xl font-bold aero-title">Brawo!</p>
+          <p className="text-sky-50">
             Według bułgarskiej tradycji poklepana osoba jest ci teraz winna <b>cukierka albo monetę</b>. Idź po
             zapłatę!
           </p>

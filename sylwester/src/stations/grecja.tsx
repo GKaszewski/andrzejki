@@ -36,7 +36,7 @@ export const Grecja = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-4 w-full">
-      <p className="text-center text-indigo-100">Rozbij granat o próg. Liczy się każda pestka.</p>
+      <p className="text-center text-sky-50">Rozbij granat o próg. Liczy się każda pestka.</p>
       <div className="relative w-full h-80" onClick={phase === "ready" ? smash : undefined}>
         {phase !== "smashed" && (
           <svg
@@ -81,7 +81,7 @@ export const Grecja = ({ rng, onDone }: StationProps) => {
       {phase === "ready" && <ActionButton onClick={smash}>Rzuć granatem!</ActionButton>}
       {phase === "smashed" && (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-3">
-          <p className="text-sm uppercase tracking-widest text-amber-300">Rozsypanych pestek</p>
+          <p className="aero-label">Rozsypanych pestek</p>
           <p className="text-6xl font-black text-rose-200 tabular-nums">{shown}</p>
           {shown === fate.count && (
             <PrimaryButton
