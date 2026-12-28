@@ -39,30 +39,40 @@ export const Grecja = ({ rng, onDone }: StationProps) => {
       <p className="text-center text-sky-50">Rozbij granat o próg. Liczy się każda pestka.</p>
       <div className="relative w-full h-80" onClick={phase === "ready" ? smash : undefined}>
         {phase !== "smashed" && (
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute left-1/2 w-32 h-32 -ml-16 drop-shadow-2xl"
+          <img
+            src="/art/grecja-pomegranate.webp"
+            alt="Granat"
+            width={128}
+            height={128}
+            draggable={false}
+            className="absolute left-1/2 w-32 h-32 -ml-16 select-none"
             style={{
               top: phase === "falling" ? "calc(100% - 7rem)" : "0.5rem",
               transition: "top 0.65s cubic-bezier(0.55, 0, 1, 0.45)",
             }}
-          >
-            <path d="M40 14 L44 4 L48 12 L52 3 L56 12 L60 4 L62 15Z" fill="#7f1d1d" />
-            <circle cx="50" cy="56" r="42" fill="#b91c1c" />
-            <ellipse cx="36" cy="40" rx="12" ry="7" fill="#fca5a5" opacity="0.45" />
-          </svg>
+          />
         )}
         {phase === "smashed" && (
           <>
-            <div className="absolute left-1/2 bottom-6 -translate-x-1/2 w-40 h-8 rounded-[50%] bg-red-800/80 blur-[1px]" />
+            <img
+              src="/art/grecja-smashed.webp"
+              alt="Rozbity granat"
+              width={256}
+              height={128}
+              draggable={false}
+              className="absolute left-1/2 bottom-3 -translate-x-1/2 w-64 select-none"
+            />
             {fate.seeds.map((s, i) => (
-              <span
+              <img
                 key={i}
-                className="absolute left-1/2 bottom-8 rounded-full bg-linear-to-br from-rose-300 to-red-600 scatter"
+                src="/art/grecja-seed.webp"
+                alt=""
+                draggable={false}
+                className="absolute left-1/2 bottom-8 scatter select-none"
                 style={
                   {
-                    width: s.size,
-                    height: s.size * 1.3,
+                    width: s.size * 1.6,
+                    height: s.size * 1.6,
                     "--dx": `${s.dx}px`,
                     "--dy": `${s.dy}px`,
                     "--rot": `${s.dx}deg`,
@@ -73,7 +83,7 @@ export const Grecja = ({ rng, onDone }: StationProps) => {
             ))}
           </>
         )}
-        <div className="absolute bottom-0 left-0 right-0 h-6 rounded bg-linear-to-b from-amber-700 to-amber-950 border-t-2 border-amber-500 text-center text-[10px] text-amber-200/70 leading-6">
+        <div className="absolute bottom-0 left-0 right-0 h-6 rounded bg-linear-to-b from-slate-100 via-slate-300 to-slate-500 border-t border-white shadow-[0_4px_12px_rgba(0,0,0,0.5)] text-center text-[10px] font-semibold text-slate-600 leading-6">
           PRÓG
         </div>
       </div>
@@ -82,7 +92,7 @@ export const Grecja = ({ rng, onDone }: StationProps) => {
       {phase === "smashed" && (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-3">
           <p className="aero-label">Rozsypanych pestek</p>
-          <p className="text-6xl font-black text-rose-200 tabular-nums">{shown}</p>
+          <p className="text-6xl font-bold aero-title tabular-nums">{shown}</p>
           {shown === fate.count && (
             <PrimaryButton
               onClick={() => onDone({ emoji: "💥", headline: `${fate.count} pestek szczęścia`, text: tier(fate.count) })}
