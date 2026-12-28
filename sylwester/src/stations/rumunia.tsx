@@ -79,16 +79,27 @@ export const Rumunia = ({ rng, onDone }: StationProps) => {
             onContextMenu={(e) => e.preventDefault()}
             className="relative w-52 h-52 rounded-full flex items-center justify-center text-7xl select-none"
             style={{
-              background: `conic-gradient(#fbbf24 ${progress * 360}deg, rgba(255,255,255,0.08) 0deg)`,
+              background: `conic-gradient(#38bdf8 ${progress * 360}deg, rgba(255,255,255,0.08) 0deg)`,
             }}
           >
-            <span className="absolute inset-3 rounded-full bg-indigo-950 flex items-center justify-center">👂</span>
+            <span className="absolute inset-3 rounded-full bg-indigo-950 flex items-center justify-center">
+              <img
+                src="/art/rumunia-horn.webp"
+                alt="Tuba do nasłuchiwania"
+                width={144}
+                height={144}
+                draggable={false}
+                className="w-36 h-36 pointer-events-none"
+              />
+            </span>
           </button>
           <Hint>Przytrzymaj palec na uchu</Hint>
         </>
       ) : (
         <>
-          <div className="text-8xl animate-float">{fate[0]}</div>
+          <div className="w-36 h-36 aero-glass !rounded-full flex items-center justify-center text-7xl animate-float">
+            {fate[0]}
+          </div>
           <div className="relative w-full rounded-2xl bg-white text-stone-800 p-5 text-lg font-medium shadow-2xl min-h-28">
             <span className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rotate-45 bg-white" />
             <p className="relative">
