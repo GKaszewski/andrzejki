@@ -16,36 +16,6 @@ const VERDICTS: Record<Core, { emoji: string; headline: string; text: string }> 
   worm: { emoji: "🐛", headline: "Robak", text: "W jabłku ktoś już mieszka. W listopadzie pilnuj lodówki i nie daj sobie wejść na głowę." },
 };
 
-const Section = ({ core }: { core: Core }) => (
-  <svg viewBox="0 0 100 100" className="w-full h-full">
-    <circle cx="50" cy="50" r="48" fill="#dc2626" />
-    <circle cx="50" cy="50" r="44" fill="#fef9c3" />
-    <circle cx="50" cy="50" r="30" fill="#fef3c7" stroke="#fde68a" />
-    {(core === "star" || core === "worm") &&
-      [0, 72, 144, 216, 288].map((a) => (
-        <g key={a} transform={`rotate(${a} 50 50)`}>
-          <path d="M50 50 Q44 36 50 22 Q56 36 50 50Z" fill="#a16207" opacity="0.35" />
-          <ellipse cx="50" cy="33" rx="3" ry="5.5" fill="#451a03" />
-        </g>
-      ))}
-    {core === "cross" &&
-      [0, 90, 180, 270].map((a) => (
-        <g key={a} transform={`rotate(${a} 50 50)`}>
-          <rect x="47" y="24" width="6" height="26" fill="#78350f" opacity="0.5" />
-          <ellipse cx="50" cy="32" rx="3" ry="5" fill="#451a03" />
-        </g>
-      ))}
-    {core === "heart" && (
-      <path d="M50 66 C30 52 34 36 44 36 C48 36 50 40 50 42 C50 40 52 36 56 36 C66 36 70 52 50 66Z" fill="#be185d" opacity="0.8" />
-    )}
-    {core === "worm" && (
-      <text x="58" y="68" fontSize="22">
-        🐛
-      </text>
-    )}
-  </svg>
-);
-
 export const Czechy = ({ rng, onDone }: StationProps) => {
   const [core] = useState<Core>(() =>
     rng.weighted([["star", 68], ["cross", 17], ["heart", 10], ["worm", 5]] as const)
@@ -82,12 +52,14 @@ export const Czechy = ({ rng, onDone }: StationProps) => {
       >
         {!cut ? (
           <>
-            <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-2xl">
-              <path d="M50 22 C50 14 52 8 56 4" stroke="#713f12" strokeWidth="3" fill="none" />
-              <path d="M54 12 C62 4 74 6 78 12 C68 16 60 16 54 12Z" fill="#16a34a" />
-              <path d="M50 24 C30 10 6 24 10 52 C14 80 34 96 50 88 C66 96 86 80 90 52 C94 24 70 10 50 24Z" fill="#dc2626" />
-              <ellipse cx="30" cy="40" rx="8" ry="12" fill="white" opacity="0.25" />
-            </svg>
+            <img
+              src="/art/czechy-apple.webp"
+              alt="Jabłko"
+              width={256}
+              height={256}
+              draggable={false}
+              className="w-full h-full pointer-events-none select-none"
+            />
             <div
               className="absolute left-0 top-1/2 h-0.5 bg-white shadow-[0_0_10px_white]"
               style={{ width: `${Math.min(100, (drag / 140) * 100)}%` }}
@@ -95,13 +67,20 @@ export const Czechy = ({ rng, onDone }: StationProps) => {
           </>
         ) : (
           <div className="w-full h-full animate-grape-in">
-            <Section core={core} />
+            <img
+              src={`/art/czechy-core-${core}.webp`}
+              alt="Przekrojone jabłko"
+              width={256}
+              height={256}
+              draggable={false}
+              className="w-full h-full pointer-events-none select-none"
+            />
           </div>
         )}
       </div>
       {!cut ? (
         <>
-          <Hint>Przeciągnij palcem w poprzek jabłka 🔪</Hint>
+          <Hint>Przeciągnij palcem w poprzek jabłka</Hint>
           <button onClick={doCut} className="text-sm text-sky-300 underline">
             albo stuknij tutaj
           </button>
