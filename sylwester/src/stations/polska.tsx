@@ -58,21 +58,32 @@ export const Polska = ({ rng, onDone }: StationProps) => {
         {cracked === 0 && <span className="absolute top-8 right-16 text-sky-200/70 animate-pulse">z z z</span>}
         {allChecked && fate.broken === 3 && <div className="absolute inset-0 bg-red-600/30 animate-pulse" />}
       </div>
-      <div className="flex gap-4">
+      <div className="flex gap-3 pb-4">
         {ROMAN.map((r, i) => (
           <button
             key={r}
             onClick={() => check(i)}
-            className={`w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center font-serif font-bold transition-all ${
-              !opened[i]
-                ? "border-amber-400 bg-amber-900/60 text-amber-200 animate-pulse"
-                : fate.isBroken[i]
-                  ? "border-red-500 bg-red-950 text-red-400 animate-shake"
-                  : "border-amber-300 bg-amber-500 text-indigo-950 shadow-[0_0_20px_rgba(251,191,36,0.6)]"
+            aria-label={`Pieczęć ${r}`}
+            className={`relative w-24 h-24 flex flex-col items-center justify-center font-serif font-bold text-amber-100 transition-all ${
+              !opened[i] ? "animate-pulse" : fate.isBroken[i] ? "animate-shake" : ""
             }`}
           >
-            <span className="text-xl">{opened[i] ? (fate.isBroken[i] ? "💥" : "🔒") : r}</span>
-            {opened[i] && <span className="text-[10px]">{fate.isBroken[i] ? "pękła" : "trzyma"}</span>}
+            <img
+              src={opened[i] && fate.isBroken[i] ? "/art/polska-seal-cracked.webp" : "/art/polska-seal.webp"}
+              alt=""
+              width={96}
+              height={96}
+              draggable={false}
+              className={`absolute inset-0 w-full h-full select-none pointer-events-none ${
+                opened[i] && !fate.isBroken[i] ? "drop-shadow-[0_0_12px_rgba(255,210,120,0.7)]" : ""
+              }`}
+            />
+            {!opened[i] && <span className="relative text-xl [text-shadow:0_1px_2px_#000]">{r}</span>}
+            {opened[i] && (
+              <span className="absolute -bottom-5 text-xs font-sans font-semibold text-sky-100">
+                {fate.isBroken[i] ? "pękła" : "trzyma"}
+              </span>
+            )}
           </button>
         ))}
       </div>
