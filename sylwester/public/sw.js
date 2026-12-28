@@ -15,11 +15,16 @@ const precacheBuild = async (cache) => {
     // only the Latin subsets: Polish needs latin-ext, nothing on screen is Cyrillic or Greek
     for (const m of text.matchAll(/url\((\/assets\/[^)]*latin[^)]*\.woff2)\)/g)) fonts.push(m[1]);
   }
-  await cache.addAll([...assets, ...new Set(fonts)]);
+  // JS and CSS are required: without them nothing runs offline. Fonts are a nicety;
+  // one timing out on weak Wi-Fi must not cost the guest the whole offline install.
+  await cache.addAll(assets);
+  await Promise.all(
+    [...new Set(fonts)].map((f) => cache.add(f).catch((err) => console.warn("font precache failed", f, err)))
+  );
 };
 
 // Every rendered sprite, so a station first opened after the Wi-Fi dies still has
-// its pictures. Best effort: if this fails, the app shell is still installed.
+// its pictures. Best effort, like the fonts.
 const precacheArt = (cache) =>
   fetch("/art/manifest.json")
     .then((res) => res.json())
