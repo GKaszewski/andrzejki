@@ -86,7 +86,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
               setPhase("burning");
             }}
           >
-            Podpal kukłę 🔥
+            Podpal kukłę
           </ActionButton>
         </>
       )}
@@ -94,31 +94,37 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
       {phase === "burning" && (
         <div className="relative w-56 h-80">
           <div
-            className="absolute inset-0 flex flex-col items-center"
+            className="absolute inset-0"
             style={{
               maskImage: `linear-gradient(to top, transparent ${100 - edge}%, black ${100 - edge + 8}%)`,
               WebkitMaskImage: `linear-gradient(to top, transparent ${100 - edge}%, black ${100 - edge + 8}%)`,
             }}
           >
-            <span className="text-7xl">🎩</span>
-            <span className="-mt-4 text-6xl">😵</span>
-            <div className="relative w-28 h-32 bg-linear-to-b from-sky-700 to-sky-900 rounded-t-3xl flex items-center justify-center">
-              <div className="w-24 rotate-[-4deg] bg-[#fdf6e3] text-stone-800 text-[11px] font-serif italic p-1.5 shadow line-clamp-4">
-                {burden}
-              </div>
-            </div>
-            <div className="flex gap-4">
-              <div className="w-8 h-16 bg-stone-700" />
-              <div className="w-8 h-16 bg-stone-700" />
+            <img
+              src="/art/ekwador-dummy.webp"
+              alt="Kukła starego roku"
+              width={224}
+              height={320}
+              draggable={false}
+              className="absolute inset-0 w-full h-full select-none"
+            />
+            {/* the note pinned to the dummy's chest */}
+            <div className="absolute left-1/2 top-[34%] -translate-x-1/2 w-24 rotate-[-4deg] bg-[#fdf6e3] text-stone-800 text-[11px] font-serif italic p-1.5 shadow-lg line-clamp-4">
+              {burden}
             </div>
           </div>
           <div
             className="absolute left-0 right-0 h-10 bg-linear-to-t from-transparent via-orange-500 to-yellow-200 blur-md mix-blend-screen"
             style={{ top: `${edge - 6}%` }}
           />
-          <div className="absolute left-1/2 -translate-x-1/2 text-5xl" style={{ top: `${edge - 14}%` }}>
-            🔥
-          </div>
+          <img
+            src="/art/ekwador-flame.webp"
+            alt=""
+            width={64}
+            height={80}
+            className="absolute left-1/2 -translate-x-1/2 w-16 animate-pulse select-none"
+            style={{ top: `${edge - 18}%` }}
+          />
           {fate.sparks.map((s, i) => (
             <span
               key={i}
@@ -132,7 +138,13 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
       {phase === "jump" && (
         <>
           <div className="relative w-56 h-56 flex items-end justify-center">
-            <span className="text-8xl animate-pulse">🔥</span>
+            <img
+              src="/art/ekwador-flame.webp"
+              alt="Ogień"
+              width={112}
+              height={140}
+              className="w-28 animate-pulse select-none"
+            />
             <span
               key={jumps}
               className="absolute text-6xl transition-all duration-300"
