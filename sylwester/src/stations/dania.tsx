@@ -55,16 +55,21 @@ export const Dania = ({ rng, onDone }: StationProps) => {
   };
 
   const plate = (
-    <svg viewBox="0 0 100 100" className="w-full h-full">
-      <circle cx="50" cy="50" r="49" fill="#f8fafc" />
-      <circle cx="50" cy="50" r="40" fill="none" stroke="#1d4ed8" strokeWidth="2" />
-      <circle cx="50" cy="50" r="36" fill="none" stroke="#1d4ed8" strokeWidth="0.6" strokeDasharray="2 2" />
-      <circle cx="50" cy="50" r="30" fill="#f1f5f9" />
-      <path d="M50 30 l4 10 h-8z M50 70 l4 -10 h-8z M30 50 l10 4 v-8z M70 50 l-10 4 v-8z" fill="#1d4ed8" opacity="0.7" />
-      {fate.cracks.slice(0, taps).map((pts, i) => (
-        <polyline key={i} points={pts} fill="none" stroke="#334155" strokeWidth="0.8" />
-      ))}
-    </svg>
+    <div className="relative w-full h-full">
+      <img
+        src="/art/dania-plate.webp"
+        alt="Talerz"
+        width={256}
+        height={256}
+        draggable={false}
+        className="absolute inset-0 w-full h-full pointer-events-none select-none"
+      />
+      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
+        {fate.cracks.slice(0, taps).map((pts, i) => (
+          <polyline key={i} points={pts} fill="none" stroke="#1e293b" strokeWidth="0.8" />
+        ))}
+      </svg>
+    </div>
   );
 
   return (
