@@ -13,7 +13,7 @@ Grapes from stations you found are sweet (purple). The ones you missed are sour 
 | 2 | Luty | 🇧🇷 Brazylia | Kolor bielizny | Spin the wheel for your lucky underwear colour |
 | 3 | Marzec | 🇩🇰 Dania | Tłuczenie talerzy | Smash a plate. Shards = friends |
 | 4 | Kwiecień | 🇬🇷 Grecja | Granat | Throw a pomegranate at the doorstep. Count the seeds |
-| 5 | Maj | 🇷🇺 Rosja | Życzenie w szampanie | Write a wish, burn it, drink the ashes (the wish is never stored) |
+| 5 | Maj | 🇪🇨 Ekwador | Año Viejo | Pin what you leave behind in 2026 on the old-year dummy, burn it, jump over the fire (the text is never stored) |
 | 6 | Czerwiec | 🇨🇴 Kolumbia | Walizka | Tap-run around the block with a suitcase and get a boarding pass |
 | 7 | Lipiec | 🏴 Szkocja | First-footing | Social mission: find a person and give them salt, bread or whisky |
 | 8 | Sierpień | 🇵🇭 Filipiny | Skok o północy | Jump! The accelerometer measures your airtime. Tapping is the fallback |

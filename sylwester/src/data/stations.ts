@@ -3,7 +3,7 @@ export const STATION_IDS = [
   "brazylia",
   "dania",
   "grecja",
-  "rosja",
+  "ekwador",
   "kolumbia",
   "szkocja",
   "filipiny",
@@ -74,17 +74,16 @@ export const STATIONS: Record<StationId, StationMeta> = {
     fact:
       "W Grecji tuż po północy rozbija się owoc granatu o próg domu (najlepiej prawą ręką). Im więcej pestek się rozsypie, tym więcej szczęścia i dobrobytu czeka domowników w nowym roku.",
   },
-  rosja: {
-    id: "rosja",
-    code: "szampan",
+  ekwador: {
+    id: "ekwador",
+    code: "kukla",
     month: 4,
-    flag: "🇷🇺",
-    country: "Rosja",
-    title: "Życzenie w szampanie",
+    flag: "🇪🇨",
+    country: "Ekwador",
+    title: "Año Viejo",
     fact:
-      "W Rosji podczas bicia kurantów o północy zapisuje się życzenie na karteczce, podpala ją, wrzuca popiół do kieliszka szampana i wypija. Całość trzeba zrobić w ciągu jednej minuty – wtedy życzenie się spełni.",
-    irl:
-      "Wersja hardcore: o północy zapisz życzenie na serwetce, spal je (z dala od firanek!), wsyp popiół do szampana i wypij przed 00:01.",
+      "W Ekwadorze na Sylwestra na ulicach stają tysiące „monigotes” – naturalnej wielkości kukieł symbolizujących stary rok (często z twarzami polityków i celebrytów). Przypina się do nich kartki ze wszystkim, co złe w mijającym roku, a o północy kukły płoną. Odważni przeskakują nad ogniem – i zostawiają pecha za sobą.",
+    irl: "Wersja domowa: zapisz na karteczce to, co zostawiasz w 2026, i po północy wrzuć ją do kominka albo świeczki (z dala od firanek!).",
   },
   kolumbia: {
     id: "kolumbia",

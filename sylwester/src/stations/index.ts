@@ -5,7 +5,7 @@ import { Japonia } from "./japonia";
 import { Brazylia } from "./brazylia";
 import { Dania } from "./dania";
 import { Grecja } from "./grecja";
-import { Rosja } from "./rosja";
+import { Ekwador } from "./ekwador";
 import { Kolumbia } from "./kolumbia";
 import { Szkocja } from "./szkocja";
 import { Filipiny } from "./filipiny";
@@ -19,7 +19,7 @@ export const STATION_COMPONENTS: Record<StationId, ComponentType<StationProps>> 
   brazylia: Brazylia,
   dania: Dania,
   grecja: Grecja,
-  rosja: Rosja,
+  ekwador: Ekwador,
   kolumbia: Kolumbia,
   szkocja: Szkocja,
   filipiny: Filipiny,
