@@ -1,12 +1,14 @@
 import { Layout } from "@/components/layout";
-import { GoldButton } from "@/components/ui";
+import { GoldButton, Toast } from "@/components/ui";
 import { STATION_LIST } from "@/data/stations";
+import { useToast } from "@/lib/hooks";
 import { navigate } from "@/lib/router";
 import { useAppState } from "@/lib/storage";
 import { MONTHS, NEW_YEAR } from "@/lib/time";
 
 export const Calendar = () => {
   const state = useAppState();
+  const [toast, showToast] = useToast();
 
   const share = async () => {
     const lines = STATION_LIST.map((s) => {
@@ -14,8 +16,22 @@ export const Calendar = () => {
       return `${MONTHS[s.month]}: ${r ? `${r.emoji} ${r.headline}` : "❓"}`;
     });
     const text = `Mój kalendarz ${NEW_YEAR} 🍇\n\n${lines.join("\n")}`;
-    if (navigator.share) await navigator.share({ text }).catch(() => {});
-    else await navigator.clipboard?.writeText(text);
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        showToast("Udostępniono! 🎉");
+      } catch (e) {
+        // closing the share sheet without picking an app is not an error worth showing
+        if ((e as Error).name !== "AbortError") showToast("Nie udało się udostępnić 😕");
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Skopiowano do schowka! 📋");
+    } catch {
+      showToast("Nie udało się skopiować 😕");
+    }
   };
 
   return (
@@ -53,6 +69,7 @@ export const Calendar = () => {
         })}
       </div>
       <GoldButton onClick={share}>Udostępnij mój rok</GoldButton>
+      {toast && <Toast className="fixed inset-x-4 bottom-6 z-50">{toast}</Toast>}
       <button className="text-sm text-indigo-300 underline" onClick={() => navigate()}>
         Wróć do winogron
       </button>

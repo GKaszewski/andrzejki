@@ -1,9 +1,8 @@
-import { useState } from "react";
 import { Layout } from "@/components/layout";
 import { GrapeBunch } from "@/components/grape";
-import { Card, GhostButton, GoldButton } from "@/components/ui";
+import { Card, GhostButton, GoldButton, Toast } from "@/components/ui";
 import { FINALE_CODE, STATION_LIST } from "@/data/stations";
-import { useNow } from "@/lib/hooks";
+import { useNow, useToast } from "@/lib/hooks";
 import { navigate } from "@/lib/router";
 import { useAppState } from "@/lib/storage";
 import { formatCountdown, midnight, MONTHS, NEW_YEAR } from "@/lib/time";
@@ -11,7 +10,7 @@ import { formatCountdown, midnight, MONTHS, NEW_YEAR } from "@/lib/time";
 export const Home = () => {
   const state = useAppState();
   const now = useNow();
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, showToast] = useToast();
   const found = STATION_LIST.filter((s) => state.results[s.id]);
   const left = midnight().getTime() - now;
 
@@ -19,8 +18,7 @@ export const Home = () => {
     const station = STATION_LIST[i];
     if (state.results[station.id]) navigate({ s: station.code });
     else {
-      setToast(`${MONTHS[i]} wciąż się ukrywa. Szukaj kodu QR! 🔍`);
-      setTimeout(() => setToast(null), 2500);
+      showToast(`${MONTHS[i]} wciąż się ukrywa. Szukaj kodu QR! 🔍`);
     }
   };
 
@@ -52,11 +50,7 @@ export const Home = () => {
           labels={MONTHS.map((m) => m.slice(0, 3).toUpperCase())}
           onGrape={tapGrape}
         />
-        {toast && (
-          <div className="absolute inset-x-0 -bottom-4 mx-auto w-max max-w-full px-4 py-2 rounded-full bg-indigo-950/90 border border-amber-300/30 text-sm animate-fade-in-up">
-            {toast}
-          </div>
-        )}
+        {toast && <Toast className="absolute inset-x-0 -bottom-4">{toast}</Toast>}
       </div>
 
       <p className="text-amber-200 font-bold">

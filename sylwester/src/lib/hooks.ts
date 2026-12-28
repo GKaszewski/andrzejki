@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Animates a number from 0 to `target` once `active` turns true. */
 export const useCountUp = (target: number, active: boolean, duration = 1500) => {
@@ -45,4 +45,17 @@ export const useTypewriter = (text: string, active: boolean, speed = 35) => {
     return () => clearInterval(id);
   }, [text, active, speed]);
   return text.slice(0, count);
+};
+
+/** A short-lived message: `show(text)` displays it for `duration` ms, replacing any current one. */
+export const useToast = (duration = 2500) => {
+  const [toast, setToast] = useState<string | null>(null);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const show = (text: string) => {
+    clearTimeout(timer.current);
+    setToast(text);
+    timer.current = window.setTimeout(() => setToast(null), duration);
+  };
+  return [toast, show] as const;
 };
