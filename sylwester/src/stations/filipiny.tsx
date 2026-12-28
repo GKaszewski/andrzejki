@@ -13,6 +13,14 @@ const tier = (cm: number) =>
       ? "Porządny skok! W sierpniu awansujesz, w pracy albo przynajmniej w kuchni."
       : "Świetny skok! Sierpień będzie twoim najlepszym miesiącem w roku.";
 
+const COINS = [
+  { x: 52, y: 16, size: 64 },
+  { x: 8, y: 40, size: 44 },
+  { x: 108, y: 46, size: 40 },
+  { x: 28, y: 2, size: 30 },
+  { x: 112, y: 4, size: 28 },
+];
+
 export const Filipiny = ({ onDone }: StationProps) => {
   const [phase, setPhase] = useState<Phase>("ready");
   const [count, setCount] = useState(3);
@@ -128,6 +136,20 @@ export const Filipiny = ({ onDone }: StationProps) => {
       )}
       {phase === "result" && (
         <div className="flex flex-col items-center gap-3 animate-fade-in-up">
+          {/* round things bring money: a little shower of coins */}
+          <div className="relative w-40 h-28">
+            {COINS.map((c, i) => (
+              <img
+                key={i}
+                src="/art/filipiny-coin.webp"
+                alt=""
+                width={c.size}
+                height={c.size}
+                className="absolute animate-fade-in-up"
+                style={{ left: c.x, top: c.y, width: c.size, height: c.size, animationDelay: `${i * 90}ms` }}
+              />
+            ))}
+          </div>
           <p className="aero-label">Wysokość skoku</p>
           <p className="text-6xl font-bold aero-title">{cm} cm</p>
           <p className="text-sky-50">
