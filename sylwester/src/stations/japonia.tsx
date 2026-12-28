@@ -103,7 +103,7 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
         <>
           <div className="relative h-72 flex items-end justify-center">
             <div
-              className={`absolute bottom-48 w-3 rounded-t bg-amber-100 border border-amber-300 transition-all duration-700 flex flex-col items-center pt-2 text-[10px] text-red-700 font-bold leading-tight ${
+              className={`absolute bottom-[10.2rem] w-3 rounded-t bg-amber-100 border border-amber-300 transition-all duration-700 flex flex-col items-center pt-2 text-[10px] text-red-700 font-bold leading-tight ${
                 phase === "stick" ? "h-24 opacity-100" : "h-0 opacity-0"
               }`}
               style={{ writingMode: "vertical-rl" }}
@@ -114,12 +114,20 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
               key={shakeKey}
               onClick={tapBox}
               disabled={phase !== "box"}
-              className={`relative w-32 h-48 rounded-lg bg-linear-to-b from-amber-700 to-amber-950 border-4 border-amber-900 shadow-2xl flex items-center justify-center ${
-                shakeKey ? "animate-shake" : ""
-              }`}
+              className={`relative w-32 h-48 flex items-center justify-center ${shakeKey ? "animate-shake" : ""}`}
             >
-              <span className="absolute -top-2 w-4 h-4 rounded-full bg-black/80" />
-              <span className="text-3xl text-amber-100 font-serif leading-tight" style={{ writingMode: "vertical-rl" }}>
+              <img
+                src="/art/japonia-box.webp"
+                alt=""
+                width={128}
+                height={192}
+                draggable={false}
+                className="absolute inset-0 w-full h-full pointer-events-none select-none"
+              />
+              <span
+                className="relative mt-3 -ml-2 text-3xl text-amber-200 font-serif leading-tight [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
+                style={{ writingMode: "vertical-rl" }}
+              >
                 御神籤
               </span>
             </button>
