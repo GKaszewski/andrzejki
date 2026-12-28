@@ -58,8 +58,15 @@ export const Szkocja = ({ rng, onDone }: StationProps) => {
           className="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d]"
           style={{ transform: flipped ? "rotateY(180deg)" : "none" }}
         >
-          <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl bg-linear-to-br from-emerald-900 to-blue-950 border-4 border-amber-300/60 flex flex-col items-center justify-center gap-3 shadow-2xl">
-            <span className="text-7xl">🚪</span>
+          <div className="!absolute inset-0 [backface-visibility:hidden] aero-glass !rounded-2xl flex flex-col items-center justify-center gap-2">
+            <img
+              src="/art/szkocja-envelope.webp"
+              alt=""
+              width={288}
+              height={208}
+              draggable={false}
+              className="w-72 select-none pointer-events-none"
+            />
             <span className="text-sky-100 text-lg font-bold">Tajna misja</span>
             <span className="text-xs text-sky-200">stuknij, aby otworzyć</span>
           </div>
