@@ -115,3 +115,29 @@ def export(name: str) -> Path:
     bpy.ops.render.render(write_still=True)
     _write_manifest()
     return out
+
+
+def metal(name: str, rgb: tuple, roughness: float = 0.16):
+    m, p = _principled(name)
+    p.inputs["Base Color"].default_value = (*rgb, 1)
+    p.inputs["Metallic"].default_value = 1.0
+    p.inputs["Roughness"].default_value = roughness
+    return m
+
+
+def reflection_world(strength: float = 1.2) -> None:
+    """A sky-to-floor gradient for metal to mirror. The film stays transparent,
+    so the sprite's background is unaffected; only reflections and fill light change."""
+    w = bpy.context.scene.world
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.02, 0.03, 0.06, 1)  # floor
+    ramp.color_ramp.elements[1].position = 0.6
+    ramp.color_ramp.elements[1].color = (0.75, 0.88, 1.0, 1)  # sky
+    nt.links.new(coord.outputs["Generated"], sep.inputs[0])
+    nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = strength

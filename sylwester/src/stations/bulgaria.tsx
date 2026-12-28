@@ -22,7 +22,14 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
 
   return (
     <div className="flex flex-col items-center gap-6 w-full">
-      <div className="text-7xl animate-float">🌿</div>
+      <img
+        src="/art/bulgaria-survachka.webp"
+        alt="Surwaczka"
+        width={144}
+        height={202}
+        draggable={false}
+        className="w-36 animate-float select-none"
+      />
       {!recited ? (
         <>
           <p className="text-center text-sky-50">
