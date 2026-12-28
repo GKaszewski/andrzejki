@@ -5,13 +5,13 @@ import type { StationProps } from "./types";
 
 const COLORS = [
   { name: "czerwony", hex: "#ef4444", emoji: "🟥", text: "Miłość i namiętność. W lutym walentynki przestaną być wymówką do Netflixa." },
-  { name: "żółty", hex: "#facc15", emoji: "🟨", text: "Pieniądze i dobrobyt. W lutym portfel zrobi się grubszy – i nie od paragonów." },
-  { name: "biały", hex: "#f8fafc", emoji: "⬜", text: "Spokój i harmonia. Luty bez dram – nawet grupowy czat da ci odpocząć." },
+  { name: "żółty", hex: "#facc15", emoji: "🟨", text: "Pieniądze i dobrobyt. W lutym w portfelu będzie więcej banknotów niż paragonów." },
+  { name: "biały", hex: "#f8fafc", emoji: "⬜", text: "Spokój i harmonia. Luty bez dram, nawet na grupowym czacie." },
   { name: "zielony", hex: "#22c55e", emoji: "🟩", text: "Zdrowie i nadzieja. W lutym ciało podziękuje ci za to, co zrobisz w styczniu." },
   { name: "różowy", hex: "#f472b6", emoji: "🩷", text: "Czułość i przyjaźń. W lutym ktoś okaże ci więcej serca, niż się spodziewasz." },
-  { name: "pomarańczowy", hex: "#f97316", emoji: "🟧", text: "Sukces i energia. Luty to miesiąc na projekt, który odkładasz od lat." },
-  { name: "niebieski", hex: "#3b82f6", emoji: "🟦", text: "Podróże i spokój ducha. W lutym poczujesz zew lotniska." },
-  { name: "fioletowy", hex: "#a855f7", emoji: "🟪", text: "Inspiracja i odrobina magii. W lutym wpadnie ci do głowy pomysł roku." },
+  { name: "pomarańczowy", hex: "#f97316", emoji: "🟧", text: "Sukces i energia. W lutym w końcu ruszysz projekt, który odkładasz od lat." },
+  { name: "niebieski", hex: "#3b82f6", emoji: "🟦", text: "Podróże i spokój ducha. W lutym zaczniesz przeglądać tanie loty." },
+  { name: "fioletowy", hex: "#a855f7", emoji: "🟪", text: "Inspiracja. W lutym wpadniesz na naprawdę dobry pomysł." },
 ];
 
 const SEG = 360 / COLORS.length;
@@ -71,7 +71,7 @@ export const Brazylia = ({ rng, onDone }: StationProps) => {
           </p>
           <p className="text-indigo-100">{color.text.split(".")[0]}.</p>
           <p className="text-sm text-indigo-200/80">
-            Masz go teraz na sobie? Działa od razu. Nie masz? Nikt nie sprawdzi. 😇
+            Jeśli masz go dziś na sobie, działa od razu. Jeśli nie, nikt nie będzie sprawdzał. 😇
           </p>
           <GoldButton
             onClick={() =>

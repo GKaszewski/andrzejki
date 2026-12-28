@@ -6,14 +6,14 @@ import type { StationProps } from "./types";
 type Core = "star" | "cross" | "heart" | "worm";
 
 const VERDICTS: Record<Core, { emoji: string; headline: string; text: string }> = {
-  star: { emoji: "⭐", headline: "Gwiazdka!", text: "Zdrowy, szczęśliwy rok – a listopad szczególnie jasny. Czesi by ci zazdrościli." },
+  star: { emoji: "⭐", headline: "Gwiazdka!", text: "Zdrowy, szczęśliwy rok, a listopad wyjątkowo udany." },
   cross: {
     emoji: "✖️",
     headline: "Krzyżyk…",
-    text: "Tradycja mówi: kłopoty. Ale tradycja nie wiedziała, że masz nas. Odczynienie: zjedz to jabłko do końca. W listopadzie bądź ostrożniej(sz)y na zakrętach.",
+    text: "Według tradycji to zapowiedź kłopotów. Na szczęście jest sposób: zjedz to jabłko do końca. W listopadzie uważaj na zakrętach.",
   },
-  heart: { emoji: "💗", headline: "Serce!", text: "Tego nie ma w żadnej czeskiej księdze. W listopadzie miłość w niespodziewanym miejscu." },
-  worm: { emoji: "🐛", headline: "Robak", text: "Ktoś się wprowadził bez płacenia czynszu. W listopadzie pilnuj lodówki – i swoich granic." },
+  heart: { emoji: "💗", headline: "Serce!", text: "Takiego wyniku Czesi nie przewidzieli. W listopadzie miłość pojawi się tam, gdzie jej nie szukasz." },
+  worm: { emoji: "🐛", headline: "Robak", text: "W jabłku ktoś już mieszka. W listopadzie pilnuj lodówki i nie daj sobie wejść na głowę." },
 };
 
 const Section = ({ core }: { core: Core }) => (

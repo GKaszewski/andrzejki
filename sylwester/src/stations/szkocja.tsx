@@ -9,7 +9,7 @@ const TARGETS = [
   "kogoś, kto ma na sobie coś czerwonego",
   "osobę, która przyszła ostatnia",
   "kogoś w okularach",
-  "osobę, której imienia jeszcze nie znasz – czas poznać",
+  "osobę, której imienia jeszcze nie znasz (czas poznać)",
   "kogoś, kto właśnie trzyma kieliszek",
   "osobę, z którą najdłużej się nie widzieliście",
   "gospodarza imprezy",
@@ -20,14 +20,14 @@ const TARGETS = [
 const GIFTS: [string, string][] = [
   ["szczyptę soli 🧂", "na dostatek w domu"],
   ["kawałek chleba albo ciastko 🍪", "żeby nigdy nie zabrakło jedzenia"],
-  ["coś czarnego – jak węgiel ⚫", "na ciepło w domu przez cały rok"],
+  ["coś czarnego, jak węgiel ⚫", "na ciepło w domu przez cały rok"],
   ["łyk czegoś mocniejszego 🥃", "na dobry humor"],
   ["monetę 🪙", "na pieniądze"],
 ];
 
 const PROPHECIES = [
-  "W lipcu ktoś nowy przekroczy próg twojego życia. Prawdopodobnie z ciastkiem.",
-  "W lipcu drzwi, do których pukasz od dawna, w końcu się otworzą.",
+  "W lipcu poznasz kogoś nowego. Pewnie przyjdzie z ciastkiem.",
+  "W lipcu w końcu uda się sprawa, którą ciągniesz od dawna.",
   "W lipcu niezapowiedziany gość przyniesie dobre wieści.",
   "W lipcu to ty będziesz dla kogoś szczęśliwym „first footem”.",
 ];
@@ -43,7 +43,7 @@ export const Szkocja = ({ rng, onDone }: StationProps) => {
   return (
     <div className="flex flex-col items-center gap-6 w-full">
       <p className="text-center text-indigo-100">
-        Dziś to ty jesteś „first footem”. Twoja misja czeka w kopercie.
+        Dziś to ty jesteś „first footem”. Zadanie jest w kopercie.
       </p>
       <button
         onClick={() => {
@@ -73,7 +73,7 @@ export const Szkocja = ({ rng, onDone }: StationProps) => {
               <span className="text-xs uppercase tracking-widest text-emerald-800 font-bold">Wręcz</span>
               <br />
               <span className="text-lg font-semibold">{fate.gift[0]}</span>
-              <span className="text-sm text-stone-500"> – {fate.gift[1]}</span>
+              <span className="text-sm text-stone-500"> ({fate.gift[1]})</span>
             </p>
             <p>
               <span className="text-xs uppercase tracking-widest text-emerald-800 font-bold">I powiedz</span>

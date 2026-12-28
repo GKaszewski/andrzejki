@@ -9,9 +9,9 @@ const JUMPS = 3;
 
 const PROPHECIES = [
   "To, co spłonęło, nie wróci. W maju poczujesz, jak bardzo ci ulżyło.",
-  "W maju zauważysz, że coś, co cię męczyło, po prostu… zniknęło. Jak popiół na wietrze.",
-  "Miejsce po spalonym 2026 zajmie w maju coś dużo lepszego. Zostaw drzwi otwarte.",
-  "W maju ktoś zapyta, co się w tobie zmieniło. Odpowiedź: spłonęło.",
+  "W maju zauważysz, że coś, co cię męczyło, po prostu zniknęło.",
+  "W maju w miejsce tego, co spłonęło, pojawi się coś lepszego.",
+  "W maju ktoś zapyta, skąd u ciebie tyle spokoju.",
 ];
 
 export const Ekwador = ({ rng, onDone }: StationProps) => {
@@ -52,7 +52,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
           onDone({
             emoji: "🔥",
             headline: "Stary rok spalony",
-            text: `${fate.prophecy} Co dokładnie spłonęło, nie wie nikt – nawet ta aplikacja.`,
+            text: `${fate.prophecy} Co spłonęło, wiesz tylko ty. Aplikacja tego nie zapisała.`,
           }),
         700
       );
@@ -67,8 +67,8 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
       {phase === "write" && (
         <>
           <p className="text-center text-indigo-100">
-            Co zostawiasz w 2026? Zła passa, toksyczny szef, pewien ex, poniedziałki… Przypnij to kukle starego roku.
-            Nikt tego nie zobaczy – za chwilę spłonie.
+            Co zostawiasz w 2026? Wpisz to i przypnij do kukły starego roku.
+            Nikt tego nie zobaczy, bo za chwilę spłonie.
           </p>
           <textarea
             value={burden}
@@ -142,7 +142,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
             </span>
           </div>
           <p className="text-center text-indigo-100">
-            Kukła spłonęła. Teraz – jak w Ekwadorze – przeskocz nad ogniem, żeby stary rok na pewno został za tobą.
+            Kukła spłonęła. W Ekwadorze przeskakuje się teraz nad ogniem, żeby zostawić stary rok za sobą. Skacz!
           </p>
           <GoldButton onClick={jump}>
             Hop! ({jumps}/{JUMPS})

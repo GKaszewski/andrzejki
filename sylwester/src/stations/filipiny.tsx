@@ -8,10 +8,10 @@ type Phase = "ready" | "countdown" | "jump" | "taps" | "result";
 
 const tier = (cm: number) =>
   cm < 10
-    ? "Skok symboliczny. W sierpniu urośniesz głównie duchowo – ale za to porządnie."
+    ? "Niski skok, ale się liczy. W sierpniu urośniesz, chociaż raczej duchowo."
     : cm < 30
-      ? "Porządny skok! W sierpniu awansujesz na wyższą półkę – w pracy albo w kuchni."
-      : "To był lot! W sierpniu zobaczysz świat z zupełnie nowej wysokości.";
+      ? "Porządny skok! W sierpniu awansujesz, w pracy albo przynajmniej w kuchni."
+      : "Świetny skok! Sierpień będzie twoim najlepszym miesiącem w roku.";
 
 export const Filipiny = ({ onDone }: StationProps) => {
   const [phase, setPhase] = useState<Phase>("ready");
@@ -102,12 +102,12 @@ export const Filipiny = ({ onDone }: StationProps) => {
         <>
           <div className="text-8xl animate-float">🦘</div>
           <p className="text-indigo-100">
-            Trzymaj telefon <b>mocno</b> w dłoni. Po odliczaniu – skacz najwyżej, jak umiesz! Telefon zmierzy, ile czasu
+            Trzymaj telefon <b>mocno</b> w dłoni. Po odliczaniu skacz najwyżej, jak umiesz! Telefon zmierzy, ile czasu
             spędzisz w powietrzu.
           </p>
           <GoldButton onClick={startJump}>Jestem gotów/gotowa!</GoldButton>
           <GhostButton onClick={startTaps} className="text-sm">
-            Nie mogę skakać – wolę stukać
+            Nie mogę skakać, wolę stukać
           </GhostButton>
         </>
       )}
@@ -115,7 +115,7 @@ export const Filipiny = ({ onDone }: StationProps) => {
       {phase === "jump" && <div className="text-7xl font-black text-amber-300 animate-bounce">SKACZ!</div>}
       {phase === "taps" && (
         <>
-          <p className="text-indigo-100">Stukaj jak najszybciej przez 4 sekundy – każde stuknięcie to podskok!</p>
+          <p className="text-indigo-100">Stukaj jak najszybciej przez 4 sekundy. Każde stuknięcie to podskok!</p>
           <button
             onClick={tap}
             disabled={phase !== "taps"}

@@ -9,9 +9,9 @@ const SHARDS = 11;
 
 const tier = (n: number) =>
   n < 16
-    ? "Mała, ale wierna paczka. W marcu ktoś z niej udowodni, że jakość bije ilość."
+    ? "Mała, ale wierna paczka. W marcu ktoś z niej bardzo ci pomoże."
     : n < 33
-      ? "Solidna ekipa. W marcu ktoś z niej pomoże ci bardziej, niż prosisz."
+      ? "Solidna ekipa. W marcu ktoś z niej zrobi dla ciebie więcej, niż prosisz."
       : "Pod twoimi drzwiami jest pobojowisko. W marcu okaże się, że masz więcej przyjaciół niż krzeseł.";
 
 export const Dania = ({ rng, onDone }: StationProps) => {

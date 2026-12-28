@@ -6,10 +6,10 @@ import type { StationProps } from "./types";
 
 const tier = (n: number) =>
   n < 250
-    ? "Skromnie, ale pewnie. W kwietniu szczęście przyjdzie w małych porcjach – jak meze."
+    ? "Skromnie, ale pewnie. W kwietniu szczęście przyjdzie w małych porcjach, jak meze."
     : n < 450
-      ? "Dobry rok! Pestki dotarły aż pod kanapę – szczęście też dotrze wszędzie, a w kwietniu szczególnie."
-      : "Pestki są wszędzie. W kwietniu szczęście też będzie wszędzie. Sprzątanie – niestety również.";
+      ? "Dobry rok! Pestki dotarły aż pod kanapę. W kwietniu szczęścia będzie pod dostatkiem."
+      : "Pestki są wszędzie, więc w kwietniu szczęście też. Sprzątania niestety też będzie sporo.";
 
 export const Grecja = ({ rng, onDone }: StationProps) => {
   const [fate] = useState(() => ({

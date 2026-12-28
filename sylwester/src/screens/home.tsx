@@ -19,7 +19,7 @@ export const Home = () => {
     const station = STATION_LIST[i];
     if (state.results[station.id]) navigate({ s: station.code });
     else {
-      setToast(`${MONTHS[i]} wciąż się ukrywa… Szukaj kodu QR! 🔍`);
+      setToast(`${MONTHS[i]} wciąż się ukrywa. Szukaj kodu QR! 🔍`);
       setTimeout(() => setToast(null), 2500);
     }
   };
@@ -40,8 +40,8 @@ export const Home = () => {
       {found.length === 0 && (
         <p className="text-center text-indigo-100 leading-relaxed px-2">
           W mieszkaniu ukryto <b className="text-amber-200">12 kodów QR</b>. Każdy to prawdziwy noworoczny zwyczaj z
-          innego zakątka świata – i wróżba na jeden miesiąc {NEW_YEAR}. Zbierz winogrona, a o północy zjedz je
-          wszystkie, po hiszpańsku. 🇪🇸
+          innego zakątka świata i wróżba na jeden miesiąc {NEW_YEAR}. Zbierz winogrona, a o północy zjedz je
+          wszystkie po hiszpańsku, na ekranie albo naprawdę. 🇪🇸
         </p>
       )}
 
@@ -60,7 +60,7 @@ export const Home = () => {
       </div>
 
       <p className="text-amber-200 font-bold">
-        Znalezione: {found.length}/12 {found.length === 12 && "– komplet! 🏆"}
+        Znalezione: {found.length}/12 {found.length === 12 && "· komplet! 🏆"}
       </p>
 
       <div className="flex flex-col items-center gap-3 w-full">

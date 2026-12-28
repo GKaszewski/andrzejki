@@ -5,14 +5,14 @@ import type { StationProps } from "./types";
 
 const BLESSINGS = [
   "Surwa, surwa, wesoły roku!\nNiech szczęście idzie z tobą krok w krok,\nniech kłos ci rośnie, niech jabłko dojrzewa,\nniech w twoim domu zawsze się śpiewa!",
-  "Surwa, surwa, roku nowy!\nZdrowia w nogach, spokoju w głowie,\nw portfelu pełno, w lodówce pełno,\na w sercu ciepło – to rzecz pewna!",
-  "Surwa, surwa, nowy roku!\nNiech ci zdrowie błyszczy w oku,\npieniądz w kieszeni, uśmiech na twarzy –\nniech ci się w tym roku wszystko zdarzy!",
-  "Surwa, surwa, dobry roku!\nNiech kac omija cię z daleka,\nniech pensja rośnie, a nie zwleka,\nniech każdy dzień będzie jak dzisiaj – w skoku!",
+  "Surwa, surwa, roku nowy!\nZdrowia w nogach, spokoju w głowie,\nw portfelu pełno, w lodówce pełno,\na w sercu ciepło, to rzecz pewna!",
+  "Surwa, surwa, nowy roku!\nNiech ci zdrowie błyszczy w oku,\npieniądz w kieszeni, uśmiech na twarzy,\nniech ci się w tym roku wszystko zdarzy!",
+  "Surwa, surwa, dobry roku!\nNiech kac omija cię z daleka,\nniech pensja rośnie, a nie zwleka,\nniech każdy dzień będzie jak dzisiaj!",
 ];
 
 const PROPHECIES = [
-  "W grudniu dobro, które dziś rozdajesz, wróci z nawiązką – i z prezentami.",
-  "Grudzień 2027 będzie najcieplejszym grudniem od lat. Nie pogodowo – towarzysko.",
+  "W grudniu dobro, które dziś rozdajesz, wróci do ciebie z nawiązką.",
+  "W grudniu 2027 będziesz mieć więcej zaproszeń niż wolnych wieczorów.",
   "W grudniu ktoś odwdzięczy się za przysługę, o której już dawno zapomniałeś/aś.",
 ];
 
@@ -26,7 +26,7 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
       {!recited ? (
         <>
           <p className="text-center text-indigo-100">
-            Weź swoją „surwaczkę” (łyżka, gałązka, zwinięta serwetka – cokolwiek). Znajdź kogoś, delikatnie poklep go
+            Weź swoją „surwaczkę” (łyżka, gałązka, zwinięta serwetka, cokolwiek). Znajdź kogoś, delikatnie poklep go
             po plecach i wyrecytuj na głos:
           </p>
           <Card className="text-center">

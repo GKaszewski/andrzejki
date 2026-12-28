@@ -6,19 +6,19 @@ import type { StationProps } from "./types";
 
 const LEVELS = [
   { kanji: "大吉", romaji: "Daikichi", pl: "Wielkie szczęście", bad: false, w: 14,
-    text: "Styczeń otworzy drzwi, które były zamknięte od lat. Wchodź śmiało." },
+    text: "W styczniu uda się coś, na co czekasz od dawna." },
   { kanji: "中吉", romaji: "Chūkichi", pl: "Średnie szczęście", bad: false, w: 18,
-    text: "Średnie w Japonii znaczy: dużo więcej niż przeciętnie. Mocny start roku." },
+    text: "W Japonii „średnie szczęście” to i tak dużo. Styczeń będzie dobry." },
   { kanji: "小吉", romaji: "Shōkichi", pl: "Małe szczęście", bad: false, w: 18,
-    text: "Małe, ale codziennie. Styczeń pełen drobnych radości – kawa zawsze ciepła." },
+    text: "Małe, ale codziennie. Styczeń pełen drobnych radości, a kawa zawsze ciepła." },
   { kanji: "吉", romaji: "Kichi", pl: "Szczęście", bad: false, w: 20,
-    text: "Bez fajerwerków, za to bez niespodzianek. Spokojny, dobry styczeń." },
+    text: "Spokojny, dobry styczeń bez większych niespodzianek." },
   { kanji: "末吉", romaji: "Suekichi", pl: "Szczęście na końcu", bad: false, w: 15,
     text: "Styczeń zacznie się średnio, ale skończy pięknie. Cierpliwości do 31." },
   { kanji: "凶", romaji: "Kyō", pl: "Pech", bad: true, w: 11,
-    text: "Pech… który właśnie został przywiązany do sznura w świątyni. Do domu wracasz z czystą kartą." },
+    text: "Pech, ale zostaje przywiązany do sznura w świątyni i nie pójdzie za tobą do domu." },
   { kanji: "大凶", romaji: "Daikyō", pl: "Wielki pech", bad: true, w: 4,
-    text: "Wielki pech – tak rzadki, że trafienie go to samo w sobie szczęście. Został w świątyni." },
+    text: "Wielki pech trafia się tak rzadko, że to prawie wyróżnienie. Zostaje w świątyni." },
 ] as const;
 
 const CATEGORIES: [string, string, string[]][] = [
@@ -38,9 +38,9 @@ const CATEGORIES: [string, string, string[]][] = [
     "Zwrot podatku będzie większy, niż myślisz.",
   ]],
   ["旅行", "Podróże", [
-    "Na wschód – sprzyjające.",
-    "Na zachód – weź parasol.",
-    "Daleko – tak. Tanimi liniami – ostrożnie.",
+    "Na wschód: sprzyjające.",
+    "Na zachód: weź parasol.",
+    "Daleko? Tak. Tanimi liniami? Ostrożnie.",
     "Najlepsza podróż zacznie się od złego skrętu.",
     "Nie zapomnij paszportu. Serio.",
   ]],
@@ -165,7 +165,7 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
           {level.bad && phase === "slip" ? (
             <>
               <p className="text-center text-indigo-100">
-                Ups. Zgodnie z tradycją – przywiąż złą wróżbę do sznura, a pech zostanie tutaj.
+                Ups. Zgodnie z tradycją przywiąż złą wróżbę do sznura, a pech zostanie tutaj.
               </p>
               <GoldButton
                 onClick={() => {

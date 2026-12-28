@@ -47,7 +47,7 @@ export const StationScreen = ({ meta }: { meta: StationMeta }) => {
           </Card>
           <p className="text-sm text-indigo-200/80 text-center px-4">
             Ta stacja zdecyduje, co czeka cię <b className="text-amber-200">{MONTHS_IN[meta.month]} 2027</b>.
-            Los rzuca się tylko raz – nie da się powtórzyć.
+            Los rzuca się tylko raz. Nie da się powtórzyć.
           </p>
           <GoldButton
             onClick={() => {

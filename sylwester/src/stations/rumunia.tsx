@@ -8,13 +8,13 @@ const ANIMALS: [string, string, string][] = [
   ["🐈", "Kot", "Wiem, co zrobisz w październiku. Nie powiem. Daj tuńczyka, to może pomyślę."],
   ["🐕", "Pies", "W 2027 ktoś pokocha cię bezwarunkowo. To ja. Zawsze ja. Idziemy na spacer?"],
   ["🐄", "Krowa", "Muuuuszę ci powiedzieć: w październiku dostaniesz bardzo dobrą wiadomość."],
-  ["🐐", "Koza", "Zjem twoje plany na październik. Spokojnie – zrobisz lepsze."],
-  ["🐓", "Kogut", "Budzę cię co rano od lat. W październiku w końcu obudzisz się do czegoś wielkiego."],
-  ["🐖", "Świnka", "Szczęście w 2027? Przyjdzie. Z ryjkiem pełnym trufli, w październiku."],
-  ["🐹", "Chomik", "Kręcę się w kółko całe życie. Ty w październiku wreszcie wysiądziesz z kołowrotka."],
+  ["🐐", "Koza", "Zjem twoje plany na październik. Spokojnie, zrobisz lepsze."],
+  ["🐓", "Kogut", "Budzę cię co rano od lat. W październiku wreszcie będzie warto wstać wcześnie."],
+  ["🐖", "Świnka", "W październiku wywęszę dla ciebie szczęście. Albo trufle."],
+  ["🐹", "Chomik", "Całe życie kręcę się w kołowrotku. W październiku ty z niego wysiądziesz."],
   ["🐟", "Rybka", "…blub. (Tłumaczenie z rybiego: w październiku zmień coś, co cię uwiera.)"],
   ["🐦", "Gołąb z balkonu", "Widzę wszystko z góry. Ktoś bardzo blisko ma do ciebie słabość. W październiku to wyjdzie."],
-  ["🦔", "Jeż", "Wiem, jak to jest być kolczastym. W październiku ktoś w końcu zobaczy, jak miękkie masz serce."],
+  ["🦔", "Jeż", "Wiem, jak to jest być kolczastym. W październiku ktoś podejdzie bliżej i się nie pokłuje."],
 ];
 
 const HOLD_MS = 2200;

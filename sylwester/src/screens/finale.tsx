@@ -121,10 +121,10 @@ export const Finale = () => {
           <Card>
             <p className="text-xs uppercase tracking-widest text-amber-300 mb-2">Prawdziwy zwyczaj · finał</p>
             <p className="leading-relaxed text-indigo-50">
-              W Hiszpanii o północy je się 12 winogron – po jednym na każde uderzenie zegara na Puerta del Sol w
+              W Hiszpanii o północy je się 12 winogron, po jednym na każde uderzenie zegara na Puerta del Sol w
               Madrycie. Każde winogrono to jeden szczęśliwy miesiąc. Kto nie zdąży, ma pecha w tym miesiącu. Zwyczaj
-              rozsławili podobno w 1909 roku plantatorzy z Alicante, którzy mieli klęskę urodzaju. W praktyce wszyscy
-              kończą z pełnymi ustami, płacząc ze śmiechu.
+              rozsławili podobno w 1909 roku plantatorzy z Alicante, którzy mieli klęskę urodzaju. W praktyce mało kto
+              nadąża.
             </p>
           </Card>
           <GrapeBunch states={states} size={50} />
@@ -134,9 +134,9 @@ export const Finale = () => {
             </p>
           )}
           <p className="text-sm text-center text-indigo-200">
-            <span className="text-purple-300 font-bold">Fioletowe</span> – słodkie, zdobyte na stacjach.{" "}
-            <span className="text-lime-300 font-bold">Zielone</span> – kwaśne: tych stacji nie znaleziono. Zegar
-            bije co 3 sekundy – przy każdym uderzeniu stuknij świecące winogrono (i zjedz prawdziwe!).
+            <span className="text-purple-300 font-bold">Fioletowe</span>: słodkie, zdobyte na stacjach.{" "}
+            <span className="text-lime-300 font-bold">Zielone</span>: kwaśne, bo tych stacji nie znaleziono. Zegar
+            bije co 3 sekundy. Przy każdym uderzeniu stuknij świecące winogrono (a jeśli masz prawdziwe, zjedz je!).
           </p>
           {left > 0 && (
             <GoldButton
@@ -173,7 +173,7 @@ export const Finale = () => {
           </p>
           <GrapeBunch states={states} size={50} />
           <p className="text-indigo-200 text-sm">
-            Przygotuj 12 prawdziwych winogron i nie wyłączaj ekranu. Dzwony zaczną bić dokładnie o 00:00:00.
+            Nie wyłączaj ekranu (a jeśli masz prawdziwe winogrona, przygotuj 12). Dzwony zaczną bić dokładnie o 00:00:00.
           </p>
           <GhostButton onClick={() => setPhase("intro")}>Anuluj</GhostButton>
         </div>
@@ -209,12 +209,12 @@ export const Finale = () => {
             <p className="text-6xl font-black text-amber-100">{eatenCount}/12</p>
             <p className="mt-2 text-lg font-bold">
               {eatenCount === 12
-                ? "Perfekcyjnie! Cały rok szczęścia, Madryt jest dumny. 🇪🇸"
+                ? "Komplet! Cały rok szczęścia. 🇪🇸"
                 : eatenCount >= 9
                   ? "Prawie jak rodowity Hiszpan!"
                   : eatenCount >= 5
-                    ? "Połowa roku zabezpieczona. Reszta – improwizacja."
-                    : "Hiszpanie płaczą. Ale ze śmiechu."}
+                    ? "Połowa roku zabezpieczona."
+                    : "Słabo, ale spokojnie, Hiszpanom też rzadko wychodzi."}
             </p>
             {missed.length > 0 && (
               <p className="mt-3 text-sm text-red-200">
@@ -223,12 +223,12 @@ export const Finale = () => {
             )}
             {sourEaten.length > 0 && (
               <p className="mt-2 text-sm text-lime-200">
-                🍏 Kwaśne winogrona: {list(sourEaten)} – los nie zdążył ich zapisać, więc czeka cię totalna
+                🍏 Kwaśne winogrona: {list(sourEaten)}. Los nie zdążył ich zapisać, więc czeka cię
                 niespodzianka.
               </p>
             )}
           </Card>
-          {practice && <p className="text-sm text-indigo-200">To był trening – o północy liczy się naprawdę!</p>}
+          {practice && <p className="text-sm text-indigo-200">To był trening. O północy liczy się naprawdę!</p>}
           <div className="flex flex-col gap-3 w-full">
             <GoldButton onClick={() => navigate({ v: "kalendarz" })}>📅 Mój kalendarz {NEW_YEAR}</GoldButton>
             <GhostButton onClick={() => setPhase("intro")}>Jeszcze raz</GhostButton>

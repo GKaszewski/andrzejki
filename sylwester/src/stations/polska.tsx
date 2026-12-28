@@ -4,10 +4,10 @@ import { bell, crack, unlockAudio, vibrate } from "@/lib/audio";
 import type { StationProps } from "./types";
 
 const VERDICTS = [
-  { emoji: "😴", headline: "Lewiatan śpi", text: "Wszystkie pieczęcie trzymają. We wrześniu świat – i ty – w jednym, spokojnym kawałku." },
-  { emoji: "🐉", headline: "Lewiatan przewraca się na drugi bok", text: "Jedna pieczęć pękła. We wrześniu mały chaos – nic, czego nie naprawi pizza." },
+  { emoji: "😴", headline: "Lewiatan śpi", text: "Wszystkie pieczęcie trzymają. Wrzesień minie spokojnie." },
+  { emoji: "🐉", headline: "Lewiatan przewraca się na drugi bok", text: "Jedna pieczęć pękła. We wrześniu mały chaos, ale nic, czego nie naprawi pizza." },
   { emoji: "👁️", headline: "Lewiatan otwiera jedno oko", text: "Dwie pieczęcie pękły. We wrześniu ktoś obok ciebie wypuści swojego smoka. Trzymaj się z dala od grupowego czatu." },
-  { emoji: "🔥", headline: "LEWIATAN WOLNY!", text: "Wszystkie trzy pieczęcie pękły! Spokojnie – to twój wewnętrzny smok. We wrześniu przestaniesz się hamować. Świat się nie skończy, ale może się zdziwić." },
+  { emoji: "🔥", headline: "LEWIATAN WOLNY!", text: "Wszystkie trzy pieczęcie pękły! Bez paniki, świat się nie skończy. Po prostu we wrześniu przestaniesz się hamować." },
 ];
 
 const ROMAN = ["I", "II", "III"];
