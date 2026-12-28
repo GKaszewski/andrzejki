@@ -46,7 +46,7 @@ export const Home = () => {
       <div className="relative">
         <GrapeBunch
           size={60}
-          states={STATION_LIST.map((s) => (state.results[s.id] ? "sweet" : "eaten"))}
+          states={STATION_LIST.map((s) => (state.results[s.id] ? "sweet" : "empty"))}
           labels={MONTHS.map((m) => m.slice(0, 3).toUpperCase())}
           onGrape={tapGrape}
         />

@@ -1,12 +1,7 @@
-export type GrapeState = "sweet" | "sour" | "active" | "eaten" | "missed";
+import { useState } from "react";
 
-const FILLS: Record<GrapeState, [string, string]> = {
-  sweet: ["#c084fc", "#581c87"],
-  sour: ["#bef264", "#3f6212"],
-  active: ["#fde68a", "#b45309"],
-  eaten: ["#1e1b4b", "#0f0a2e"],
-  missed: ["#7f1d1d", "#450a0a"],
-};
+/** `empty` = station not found yet (glass bubble); the rest are finale states. */
+export type GrapeState = "sweet" | "empty" | "sour" | "active" | "eaten" | "missed";
 
 interface GrapeProps {
   state: GrapeState;
@@ -16,37 +11,28 @@ interface GrapeProps {
   className?: string;
 }
 
+/** A rendered grape sprite (public/art/grape-<state>.webp). */
 export const Grape = ({ state, size = 48, label, onClick, className = "" }: GrapeProps) => {
-  const [light, dark] = FILLS[state];
-  const id = `g-${state}`;
   const Tag = onClick ? "button" : "div";
+  const [loaded, setLoaded] = useState(false);
   return (
     <Tag
       onClick={onClick}
-      className={`relative inline-flex items-center justify-center transition-all duration-300 ${className}`}
+      // fallback disc keeps the grape visible while its image loads
+      className={`relative inline-flex items-center justify-center rounded-full transition-all duration-300 ${loaded ? "" : "bg-white/10"} ${className}`}
       style={{ width: size, height: size }}
       aria-label={label}
     >
-      <svg viewBox="0 0 40 40" width={size} height={size} className="absolute inset-0">
-        <defs>
-          <radialGradient id={id} cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stopColor={light} />
-            <stop offset="100%" stopColor={dark} />
-          </radialGradient>
-        </defs>
-        <circle
-          cx="20"
-          cy="20"
-          r="18"
-          fill={`url(#${id})`}
-          stroke={state === "eaten" ? "#4338ca" : "none"}
-          strokeDasharray={state === "eaten" ? "3 3" : undefined}
-        />
-        {state !== "eaten" && <ellipse cx="13" cy="12" rx="5" ry="3" fill="white" opacity="0.45" />}
-      </svg>
-      {label && (
-        <span className="relative text-[10px] font-bold text-white/90 drop-shadow">{label}</span>
-      )}
+      <img
+        src={`/art/grape-${state}.webp`}
+        alt=""
+        width={size}
+        height={size}
+        draggable={false}
+        onLoad={() => setLoaded(true)}
+        className="absolute inset-0 scale-[1.15] pointer-events-none"
+      />
+      {label && <span className="relative text-[10px] font-bold text-white/90 drop-shadow">{label}</span>}
     </Tag>
   );
 };
