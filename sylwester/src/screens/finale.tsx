@@ -117,9 +117,9 @@ export const Finale = () => {
       {phase === "done" && !practice && <Fireworks bursts={14} />}
 
       {phase === "intro" && (
-        <div className="flex flex-col items-center gap-6 w-full animate-fade-in-up">
+        <div className="flex flex-col items-center gap-6 w-full">
           <Card>
-            <p className="text-xs uppercase tracking-widest text-amber-300 mb-2">Prawdziwy zwyczaj · finał</p>
+            <p className="aero-label mb-2">Prawdziwy zwyczaj · finał</p>
             <p className="leading-relaxed text-indigo-50">
               W Hiszpanii o północy je się 12 winogron, po jednym na każde uderzenie zegara na Puerta del Sol w
               Madrycie. Każde winogrono to jeden szczęśliwy miesiąc. Kto nie zdąży, ma pecha w tym miesiącu. Zwyczaj
@@ -129,8 +129,8 @@ export const Finale = () => {
           </Card>
           <GrapeBunch states={states} size={50} />
           {state.finale && (
-            <p className="text-amber-200 font-bold">
-              O północy zjedzone: {state.finale.eaten.filter(Boolean).length}/12 🍇
+            <p className="text-sky-100 font-bold">
+              O północy zjedzone: {state.finale.eaten.filter(Boolean).length}/12
             </p>
           )}
           <p className="text-sm text-center text-indigo-200">
@@ -146,7 +146,7 @@ export const Finale = () => {
                 setPhase("waiting");
               }}
             >
-              🕛 Czekaj na północ
+              Czekaj na północ
             </PrimaryButton>
           )}
           <SecondaryButton
@@ -163,11 +163,9 @@ export const Finale = () => {
 
       {phase === "waiting" && (
         <div className="flex flex-col items-center gap-6 w-full text-center">
-          <p className="text-sm uppercase tracking-widest text-amber-300">Do pierwszego uderzenia</p>
+          <p className="aero-label">Do pierwszego uderzenia</p>
           <p
-            className={`font-black tabular-nums text-amber-50 ${
-              left < 10_000 ? "text-9xl text-amber-300 animate-pulse" : "text-5xl"
-            }`}
+            className={`font-bold tabular-nums aero-title ${left < 10_000 ? "text-9xl animate-pulse" : "text-5xl"}`}
           >
             {left < 10_000 ? Math.ceil(left / 1000) : formatCountdown(left)}
           </p>
@@ -181,32 +179,32 @@ export const Finale = () => {
 
       {phase === "playing" && (
         <div className="flex flex-col items-center gap-6 w-full text-center">
-          <p className="text-7xl font-black text-amber-200 tabular-nums">
-            {current >= 0 ? `${current + 1}` : "🔔"}
-            <span className="text-2xl text-indigo-300">/12</span>
+          <p className="text-7xl font-bold aero-title tabular-nums">
+            {current >= 0 ? `${current + 1}` : "·"}
+            <span className="text-2xl text-sky-200/70">/12</span>
           </p>
-          <p className="h-6 text-amber-100">{current >= 0 && current < 12 ? MONTHS[current] : "Uwaga…"}</p>
+          <p className="h-6 text-sky-100">{current >= 0 && current < 12 ? MONTHS[current] : "Uwaga…"}</p>
           <GrapeBunch states={states} size={64} onGrape={eat} />
           <button
             onClick={() => eat(current)}
             disabled={current < 0 || current > 11 || eaten[current]}
-            className="w-full py-6 rounded-3xl text-3xl font-black bg-linear-to-b from-purple-400 to-purple-800 shadow-[0_0_40px_rgba(168,85,247,0.5)] active:scale-95 transition-transform disabled:opacity-40"
+            className="aero-btn aero-btn-green w-full !py-6 text-3xl"
           >
-            🍇 ZJEDZ!
+            ZJEDZ!
           </button>
         </div>
       )}
 
       {phase === "done" && result && (
-        <div className="flex flex-col items-center gap-6 w-full animate-fade-in-up">
+        <div className="flex flex-col items-center gap-6 w-full">
           {!practice && (
-            <p className="text-4xl font-black text-center text-transparent bg-clip-text bg-linear-to-b from-amber-100 to-amber-500">
+            <p className="text-4xl font-bold text-center aero-title animate-fade-in-up">
               ¡Feliz Año {NEW_YEAR}!
             </p>
           )}
           <GrapeBunch states={states} size={50} />
-          <Card className="text-center">
-            <p className="text-6xl font-black text-amber-100">{eatenCount}/12</p>
+          <Card className="text-center animate-fade-in-up">
+            <p className="text-6xl font-bold aero-title">{eatenCount}/12</p>
             <p className="mt-2 text-lg font-bold">
               {eatenCount === 12
                 ? "Komplet! Cały rok szczęścia. 🇪🇸"
@@ -230,7 +228,7 @@ export const Finale = () => {
           </Card>
           {practice && <p className="text-sm text-indigo-200">To był trening. O północy liczy się naprawdę!</p>}
           <div className="flex flex-col gap-3 w-full">
-            <PrimaryButton onClick={() => navigate({ v: "kalendarz" })}>📅 Mój kalendarz {NEW_YEAR}</PrimaryButton>
+            <PrimaryButton onClick={() => navigate({ v: "kalendarz" })}>Mój kalendarz {NEW_YEAR}</PrimaryButton>
             <SecondaryButton onClick={() => setPhase("intro")}>Jeszcze raz</SecondaryButton>
           </div>
         </div>

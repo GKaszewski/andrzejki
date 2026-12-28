@@ -43,12 +43,10 @@ export const Calendar = () => {
           return (
             <div
               key={s.id}
-              className={`rounded-2xl p-4 border ${
-                r ? "bg-white/5 border-amber-300/20" : "bg-white/[0.02] border-white/5 opacity-60"
-              }`}
+              className={`aero-glass p-4 ${r ? "" : "opacity-55"}`}
             >
               <div className="flex items-center justify-between mb-1">
-                <p className="text-sm font-bold uppercase tracking-widest text-amber-300">{MONTHS[s.month]}</p>
+                <p className="aero-label">{MONTHS[s.month]}</p>
                 <p className="text-xs text-indigo-200">
                   {r && `${s.flag} ${s.country}`}
                   {state.finale && (ate ? " · 🍇 zjedzone" : " · ❌ niezjedzone")}
@@ -62,7 +60,7 @@ export const Calendar = () => {
                   <p className="text-sm text-indigo-100 leading-relaxed">{r.text}</p>
                 </>
               ) : (
-                <p className="text-sm text-indigo-300">🔒 Ten miesiąc nie jest jeszcze zapisany. Szukaj kodu QR!</p>
+                <p className="text-sm text-sky-200/70">Ten miesiąc nie jest jeszcze zapisany. Szukaj kodu QR!</p>
               )}
             </div>
           );

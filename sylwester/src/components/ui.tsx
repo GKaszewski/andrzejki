@@ -32,7 +32,7 @@ export const Hint = ({ children }: { children: ReactNode }) => (
 export const Toast = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <div
     role="status"
-    className={`mx-auto w-max max-w-full px-4 py-2 rounded-full bg-indigo-950/90 border border-amber-300/30 text-sm animate-fade-in-up ${className}`}
+    className={`mx-auto w-max max-w-full px-4 py-2 rounded-full bg-sky-950/90 border border-sky-300/40 text-sm animate-fade-in-up ${className}`}
   >
     {children}
   </div>

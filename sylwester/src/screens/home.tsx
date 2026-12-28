@@ -31,15 +31,15 @@ export const Home = () => {
             <p className="text-5xl font-bold tabular-nums aero-title mt-1">{formatCountdown(left)}</p>
           </>
         ) : (
-          <p className="text-3xl font-black text-amber-100">Szczęśliwego {NEW_YEAR}! 🥂</p>
+          <p className="text-3xl font-bold aero-title">Szczęśliwego {NEW_YEAR}!</p>
         )}
       </Card>
 
       {found.length === 0 && (
         <p className="text-center text-indigo-100 leading-relaxed px-2">
-          W mieszkaniu ukryto <b className="text-amber-200">12 kodów QR</b>. Każdy to prawdziwy noworoczny zwyczaj z
+          W mieszkaniu ukryto <b className="text-sky-100">12 kodów QR</b>. Każdy to prawdziwy noworoczny zwyczaj z
           innego zakątka świata i wróżba na jeden miesiąc {NEW_YEAR}. Zbierz winogrona, a o północy zjedz je
-          wszystkie po hiszpańsku, na ekranie albo naprawdę. 🇪🇸
+          wszystkie po hiszpańsku, na ekranie albo naprawdę.
         </p>
       )}
 
@@ -59,11 +59,11 @@ export const Home = () => {
 
       <div className="flex flex-col items-center gap-3 w-full">
         <PrimaryButton className="w-full" onClick={() => navigate({ s: FINALE_CODE })}>
-          🔔 Północ: 12 winogron
+          Północ: 12 winogron
         </PrimaryButton>
         {found.length > 0 && (
           <SecondaryButton className="w-full" onClick={() => navigate({ v: "kalendarz" })}>
-            📅 Mój kalendarz {NEW_YEAR}
+            Mój kalendarz {NEW_YEAR}
           </SecondaryButton>
         )}
       </div>
