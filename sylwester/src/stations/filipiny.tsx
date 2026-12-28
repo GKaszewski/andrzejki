@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { GhostButton, GoldButton, Hint } from "@/components/ui";
+import { ActionButton, Hint, PrimaryButton, SecondaryButton } from "@/components/ui";
 import { bell, chime, pop, unlockAudio, vibrate } from "@/lib/audio";
 import { requestMotion } from "@/lib/motion";
 import type { StationProps } from "./types";
@@ -105,10 +105,10 @@ export const Filipiny = ({ onDone }: StationProps) => {
             Trzymaj telefon <b>mocno</b> w dłoni. Po odliczaniu skacz najwyżej, jak umiesz! Telefon zmierzy, ile czasu
             spędzisz w powietrzu.
           </p>
-          <GoldButton onClick={startJump}>Jestem gotów/gotowa!</GoldButton>
-          <GhostButton onClick={startTaps} className="text-sm">
+          <ActionButton onClick={startJump}>Jestem gotów/gotowa!</ActionButton>
+          <SecondaryButton onClick={startTaps} className="text-sm">
             Nie mogę skakać, wolę stukać
-          </GhostButton>
+          </SecondaryButton>
         </>
       )}
       {phase === "countdown" && <div className="text-9xl font-black text-amber-200 animate-pulse">{count}</div>}
@@ -133,11 +133,11 @@ export const Filipiny = ({ onDone }: StationProps) => {
           <p className="text-indigo-100">
             Prognoza wzrostu na 2027: <b className="text-amber-200">+{growth} cm</b>
           </p>
-          <GoldButton
+          <PrimaryButton
             onClick={() => onDone({ emoji: "🦘", headline: `+${growth} cm w 2027`, text: tier(cm) })}
           >
             Odbierz winogrono
-          </GoldButton>
+          </PrimaryButton>
         </div>
       )}
     </div>

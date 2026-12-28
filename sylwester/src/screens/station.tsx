@@ -2,7 +2,7 @@ import { useState, type ComponentType } from "react";
 import { Layout } from "@/components/layout";
 import { Fireworks } from "@/components/fireworks";
 import { Grape } from "@/components/grape";
-import { Card, GhostButton, GoldButton } from "@/components/ui";
+import { Card, SecondaryButton, PrimaryButton } from "@/components/ui";
 import type { StationMeta } from "@/data/stations";
 import { STATION_LIST } from "@/data/stations";
 import { chime, unlockAudio, vibrate } from "@/lib/audio";
@@ -49,14 +49,14 @@ export const StationScreen = ({ meta }: { meta: StationMeta }) => {
             Ta stacja zdecyduje, co czeka cię <b className="text-amber-200">{MONTHS_IN[meta.month]} 2027</b>.
             Los rzuca się tylko raz. Nie da się powtórzyć.
           </p>
-          <GoldButton
+          <PrimaryButton
             onClick={() => {
               unlockAudio();
               setPhase("play");
             }}
           >
             Sprawdź swój los
-          </GoldButton>
+          </PrimaryButton>
         </div>
       )}
 
@@ -90,10 +90,10 @@ export const StationScreen = ({ meta }: { meta: StationMeta }) => {
             </p>
           )}
           <div className="flex flex-col items-center gap-3">
-            <GoldButton onClick={() => navigate()}>
+            <PrimaryButton onClick={() => navigate()}>
               {collected < 12 ? "Szukaj kolejnego kodu 🍇" : "Komplet! Zobacz kiść 🍇"}
-            </GoldButton>
-            <GhostButton onClick={() => navigate({ v: "kalendarz" })}>Mój kalendarz 2027</GhostButton>
+            </PrimaryButton>
+            <SecondaryButton onClick={() => navigate({ v: "kalendarz" })}>Mój kalendarz 2027</SecondaryButton>
           </div>
         </div>
       )}

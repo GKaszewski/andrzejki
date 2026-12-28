@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GoldButton } from "@/components/ui";
+import { ActionButton, PrimaryButton } from "@/components/ui";
 import { pop, unlockAudio, vibrate } from "@/lib/audio";
 import type { StationProps } from "./types";
 
@@ -62,7 +62,7 @@ export const Brazylia = ({ rng, onDone }: StationProps) => {
         </div>
       </div>
 
-      {!spun && <GoldButton onClick={spin}>Zakręć kołem</GoldButton>}
+      {!spun && <ActionButton onClick={spin}>Zakręć kołem</ActionButton>}
       {landed && (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-4">
           <p className="text-sm uppercase tracking-widest text-amber-300">Twój kolor na 2027</p>
@@ -73,13 +73,13 @@ export const Brazylia = ({ rng, onDone }: StationProps) => {
           <p className="text-sm text-indigo-200/80">
             Jeśli masz go dziś na sobie, działa od razu. Jeśli nie, nikt nie będzie sprawdzał. 😇
           </p>
-          <GoldButton
+          <PrimaryButton
             onClick={() =>
               onDone({ emoji: color.emoji, headline: `Kolor roku: ${color.name}`, text: color.text })
             }
           >
             Odbierz winogrono
-          </GoldButton>
+          </PrimaryButton>
         </div>
       )}
     </div>

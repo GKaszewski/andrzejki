@@ -1,5 +1,5 @@
 import { Layout } from "@/components/layout";
-import { GoldButton, Toast } from "@/components/ui";
+import { PrimaryButton, Toast } from "@/components/ui";
 import { STATION_LIST } from "@/data/stations";
 import { useToast } from "@/lib/hooks";
 import { navigate } from "@/lib/router";
@@ -68,7 +68,7 @@ export const Calendar = () => {
           );
         })}
       </div>
-      <GoldButton onClick={share}>Udostępnij mój rok</GoldButton>
+      <PrimaryButton onClick={share}>Udostępnij mój rok</PrimaryButton>
       {toast && <Toast className="fixed inset-x-4 bottom-6 z-50">{toast}</Toast>}
       <button className="text-sm text-indigo-300 underline" onClick={() => navigate()}>
         Wróć do winogron

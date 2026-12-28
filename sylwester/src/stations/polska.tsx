@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { PrimaryButton, Hint } from "@/components/ui";
 import { bell, crack, unlockAudio, vibrate } from "@/lib/audio";
 import type { StationProps } from "./types";
 
@@ -81,7 +81,7 @@ export const Polska = ({ rng, onDone }: StationProps) => {
       ) : (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-3">
           <p className="text-2xl font-black text-amber-100">{verdict.headline}</p>
-          <GoldButton onClick={() => onDone(verdict)}>Odbierz winogrono</GoldButton>
+          <PrimaryButton onClick={() => onDone(verdict)}>Odbierz winogrono</PrimaryButton>
         </div>
       )}
     </div>

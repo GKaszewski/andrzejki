@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { ActionButton, Hint } from "@/components/ui";
 import { crack, pop, unlockAudio, vibrate } from "@/lib/audio";
 import { useTypewriter } from "@/lib/hooks";
 import type { StationProps } from "./types";
@@ -105,7 +105,7 @@ export const Rumunia = ({ rng, onDone }: StationProps) => {
           <p className="text-indigo-100">
             Odczynienie: zapukaj 3 razy w niemalowane drewno. Albo przynajmniej w ten ekran.
           </p>
-          <GoldButton onClick={knock}>Puk! ({knocks}/3) 🪵</GoldButton>
+          <ActionButton onClick={knock}>Puk! ({knocks}/3) 🪵</ActionButton>
         </div>
       )}
     </div>

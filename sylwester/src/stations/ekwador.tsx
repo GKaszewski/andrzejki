@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { ActionButton, Hint } from "@/components/ui";
 import { chime, crack, pop, unlockAudio, vibrate } from "@/lib/audio";
 import type { StationProps } from "./types";
 
@@ -78,7 +78,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
             placeholder="W 2026 zostawiam…"
             className="w-full p-4 rounded-sm bg-[#fdf6e3] text-stone-800 font-serif text-lg italic shadow-xl outline-none resize-none placeholder:text-stone-400"
           />
-          <GoldButton
+          <ActionButton
             disabled={burden.trim().length < 3}
             onClick={() => {
               unlockAudio();
@@ -87,7 +87,7 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
             }}
           >
             Podpal kukłę 🔥
-          </GoldButton>
+          </ActionButton>
         </>
       )}
 
@@ -144,9 +144,9 @@ export const Ekwador = ({ rng, onDone }: StationProps) => {
           <p className="text-center text-indigo-100">
             Kukła spłonęła. W Ekwadorze przeskakuje się teraz nad ogniem, żeby zostawić stary rok za sobą. Skacz!
           </p>
-          <GoldButton onClick={jump}>
+          <ActionButton onClick={jump}>
             Hop! ({jumps}/{JUMPS})
-          </GoldButton>
+          </ActionButton>
           <Hint>Skacz!</Hint>
         </>
       )}

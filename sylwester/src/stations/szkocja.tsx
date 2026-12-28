@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { PrimaryButton, Hint } from "@/components/ui";
 import { pop, unlockAudio } from "@/lib/audio";
 import type { StationProps } from "./types";
 
@@ -84,11 +84,11 @@ export const Szkocja = ({ rng, onDone }: StationProps) => {
         </div>
       </button>
       {flipped ? (
-        <GoldButton
+        <PrimaryButton
           onClick={() => onDone({ emoji: "🚪", headline: "First-foot wykonany", text: fate.prophecy })}
         >
           Misja wykonana ✓
-        </GoldButton>
+        </PrimaryButton>
       ) : (
         <Hint>Stuknij w kopertę</Hint>
       )}

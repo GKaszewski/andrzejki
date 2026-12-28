@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { PrimaryButton, Hint } from "@/components/ui";
 import { crack, vibrate } from "@/lib/audio";
 import { useCountUp } from "@/lib/hooks";
 import type { StationProps } from "./types";
@@ -106,13 +106,13 @@ export const Dania = ({ rng, onDone }: StationProps) => {
           <p className="text-sm uppercase tracking-widest text-amber-300">Skorup pod drzwiami</p>
           <p className="text-6xl font-black text-amber-100 tabular-nums">{shown}</p>
           {shown === fate.count && (
-            <GoldButton
+            <PrimaryButton
               onClick={() =>
                 onDone({ emoji: "🍽️", headline: `${fate.count} skorup pod drzwiami`, text: tier(fate.count) })
               }
             >
               Odbierz winogrono
-            </GoldButton>
+            </PrimaryButton>
           )}
         </div>
       )}

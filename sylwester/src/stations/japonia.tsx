@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { ActionButton, Hint, PrimaryButton } from "@/components/ui";
 import { crack, unlockAudio, vibrate } from "@/lib/audio";
 import { onShake, requestMotion } from "@/lib/motion";
 import type { StationProps } from "./types";
@@ -129,7 +129,7 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
               Potrząśnij telefonem albo stuknij pudełko ({shakes}/{SHAKES_NEEDED})
             </Hint>
           ) : (
-            <GoldButton onClick={() => setPhase("slip")}>Wyciągnij patyczek nr {fate.number}</GoldButton>
+            <ActionButton onClick={() => setPhase("slip")}>Wyciągnij patyczek nr {fate.number}</ActionButton>
           )}
         </>
       )}
@@ -167,7 +167,7 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
               <p className="text-center text-indigo-100">
                 Ups. Zgodnie z tradycją przywiąż złą wróżbę do sznura, a pech zostanie tutaj.
               </p>
-              <GoldButton
+              <ActionButton
                 onClick={() => {
                   setPhase("tied");
                   vibrate(80);
@@ -175,11 +175,11 @@ export const Japonia = ({ rng, onDone }: StationProps) => {
                 }}
               >
                 Przywiąż do sznura 🪢
-              </GoldButton>
+              </ActionButton>
             </>
           ) : (
             phase === "slip" && (
-              <GoldButton onClick={() => onDone(outcome(fate))}>Zabieram wróżbę ze sobą</GoldButton>
+              <PrimaryButton onClick={() => onDone(outcome(fate))}>Zabieram wróżbę ze sobą</PrimaryButton>
             )
           )}
         </>

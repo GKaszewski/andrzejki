@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Layout } from "@/components/layout";
 import { Fireworks } from "@/components/fireworks";
 import { GrapeBunch, type GrapeState } from "@/components/grape";
-import { Card, GhostButton, GoldButton } from "@/components/ui";
+import { Card, SecondaryButton, PrimaryButton } from "@/components/ui";
 import { STATION_LIST } from "@/data/stations";
 import { bell, chime, pop, unlockAudio, vibrate } from "@/lib/audio";
 import { useNow } from "@/lib/hooks";
@@ -139,7 +139,7 @@ export const Finale = () => {
             bije co 3 sekundy. Przy każdym uderzeniu stuknij świecące winogrono (a jeśli masz prawdziwe, zjedz je!).
           </p>
           {left > 0 && (
-            <GoldButton
+            <PrimaryButton
               className="w-full"
               onClick={() => {
                 unlockAudio();
@@ -147,9 +147,9 @@ export const Finale = () => {
               }}
             >
               🕛 Czekaj na północ
-            </GoldButton>
+            </PrimaryButton>
           )}
-          <GhostButton
+          <SecondaryButton
             className="w-full"
             onClick={() => {
               unlockAudio();
@@ -157,7 +157,7 @@ export const Finale = () => {
             }}
           >
             {left > 0 ? "Trening teraz" : "Zagraj"}
-          </GhostButton>
+          </SecondaryButton>
         </div>
       )}
 
@@ -175,7 +175,7 @@ export const Finale = () => {
           <p className="text-indigo-200 text-sm">
             Nie wyłączaj ekranu (a jeśli masz prawdziwe winogrona, przygotuj 12). Dzwony zaczną bić dokładnie o 00:00:00.
           </p>
-          <GhostButton onClick={() => setPhase("intro")}>Anuluj</GhostButton>
+          <SecondaryButton onClick={() => setPhase("intro")}>Anuluj</SecondaryButton>
         </div>
       )}
 
@@ -230,8 +230,8 @@ export const Finale = () => {
           </Card>
           {practice && <p className="text-sm text-indigo-200">To był trening. O północy liczy się naprawdę!</p>}
           <div className="flex flex-col gap-3 w-full">
-            <GoldButton onClick={() => navigate({ v: "kalendarz" })}>📅 Mój kalendarz {NEW_YEAR}</GoldButton>
-            <GhostButton onClick={() => setPhase("intro")}>Jeszcze raz</GhostButton>
+            <PrimaryButton onClick={() => navigate({ v: "kalendarz" })}>📅 Mój kalendarz {NEW_YEAR}</PrimaryButton>
+            <SecondaryButton onClick={() => setPhase("intro")}>Jeszcze raz</SecondaryButton>
           </div>
         </div>
       )}

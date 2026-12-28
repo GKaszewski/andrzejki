@@ -67,3 +67,76 @@ button {
   from { transform: translate(0, 0) rotate(0deg); }
   to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot, 0deg)); }
 }
+
+/* ---------- Night Aero ---------- */
+.aero-glass {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(160, 220, 255, 0.45);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 48%, rgba(255,255,255,0) 52%, rgba(120,200,255,0.08) 100%),
+    rgba(10, 30, 70, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 -12px 24px rgba(80,200,255,0.12),
+    0 6px 24px rgba(0,0,0,0.45),
+    0 0 18px rgba(80,190,255,0.18);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+
+/* gel button: shape + shine; colour comes from a variant class */
+.aero-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  border: 1px solid;
+  transition: filter .15s, transform .1s;
+}
+.aero-btn::before {
+  content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: 2px; height: 46%;
+  border-radius: 999px 999px 40% 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.08));
+  pointer-events: none;
+}
+.aero-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.aero-btn:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.95); }
+.aero-btn:disabled { opacity: 0.45; }
+.aero-btn-aqua {
+  border-color: rgba(0, 50, 110, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 30, 80, 0.9);
+  background: linear-gradient(180deg, #7fdcff 0%, #2aa6ec 50%, #0a64b4 51%, #1590dd 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -3px 8px rgba(120,230,255,0.5), 0 3px 10px rgba(0,30,80,0.6), 0 0 16px rgba(60,180,255,0.45);
+}
+.aero-btn-green {
+  border-color: rgba(10, 80, 20, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 50, 5, 0.9);
+  background: linear-gradient(180deg, #b8ff8a 0%, #4cd23e 50%, #1a8a17 51%, #3cc22f 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -3px 8px rgba(190,255,140,0.5), 0 3px 10px rgba(0,40,10,0.6), 0 0 18px rgba(110,255,90,0.4);
+}
+.aero-btn-glass {
+  border-color: rgba(160, 220, 255, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.02) 51%, rgba(140,210,255,0.15) 100%), rgba(10,30,70,0.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 3px 10px rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+.aero-btn-glass::before { opacity: 0.35; }
+
+.aero-title {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(140,220,255,0.9), 0 0 22px rgba(60,170,255,0.7), 0 2px 2px rgba(0,20,60,0.8);
+}
+.aero-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(186 230 253);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-pulse, .animate-rise, .animate-spin, .animate-bounce { animation: none; }
+}

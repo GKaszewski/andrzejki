@@ -1,6 +1,6 @@
 import { Layout } from "@/components/layout";
 import { GrapeBunch } from "@/components/grape";
-import { Card, GhostButton, GoldButton, Toast } from "@/components/ui";
+import { Card, SecondaryButton, PrimaryButton, Toast } from "@/components/ui";
 import { FINALE_CODE, STATION_LIST } from "@/data/stations";
 import { useNow, useToast } from "@/lib/hooks";
 import { navigate } from "@/lib/router";
@@ -27,8 +27,8 @@ export const Home = () => {
       <Card className="text-center">
         {left > 0 ? (
           <>
-            <p className="text-xs uppercase tracking-widest text-amber-300">Do północy</p>
-            <p className="text-4xl font-black tabular-nums text-amber-50 mt-1">{formatCountdown(left)}</p>
+            <p className="text-sm font-semibold text-sky-200">Do północy</p>
+            <p className="text-5xl font-bold tabular-nums aero-title mt-1">{formatCountdown(left)}</p>
           </>
         ) : (
           <p className="text-3xl font-black text-amber-100">Szczęśliwego {NEW_YEAR}! 🥂</p>
@@ -53,18 +53,18 @@ export const Home = () => {
         {toast && <Toast className="absolute inset-x-0 -bottom-4">{toast}</Toast>}
       </div>
 
-      <p className="text-amber-200 font-bold">
+      <p className="font-bold text-sky-100 [text-shadow:0_1px_3px_#000]">
         Znalezione: {found.length}/12 {found.length === 12 && "· komplet! 🏆"}
       </p>
 
       <div className="flex flex-col items-center gap-3 w-full">
-        <GoldButton className="w-full" onClick={() => navigate({ s: FINALE_CODE })}>
+        <PrimaryButton className="w-full" onClick={() => navigate({ s: FINALE_CODE })}>
           🔔 Północ: 12 winogron
-        </GoldButton>
+        </PrimaryButton>
         {found.length > 0 && (
-          <GhostButton className="w-full" onClick={() => navigate({ v: "kalendarz" })}>
+          <SecondaryButton className="w-full" onClick={() => navigate({ v: "kalendarz" })}>
             📅 Mój kalendarz {NEW_YEAR}
-          </GhostButton>
+          </SecondaryButton>
         )}
       </div>
 
@@ -74,11 +74,11 @@ export const Home = () => {
             <li key={s.id}>
               <button
                 onClick={() => navigate({ s: s.code })}
-                className="w-full flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 text-left hover:bg-white/10"
+                className="w-full flex items-center gap-3 p-3 aero-glass text-left hover:brightness-125"
               >
                 <span className="text-3xl">{s.flag}</span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-xs text-amber-300">
+                  <span className="block text-xs font-semibold text-sky-300">
                     {MONTHS[s.month]} · {s.country}
                   </span>
                   <span className="block truncate font-medium">{state.results[s.id]!.headline}</span>

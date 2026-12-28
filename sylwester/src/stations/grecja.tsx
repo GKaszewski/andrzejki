@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { GoldButton } from "@/components/ui";
+import { ActionButton, PrimaryButton } from "@/components/ui";
 import { crack, unlockAudio, vibrate } from "@/lib/audio";
 import { useCountUp } from "@/lib/hooks";
 import type { StationProps } from "./types";
@@ -78,17 +78,17 @@ export const Grecja = ({ rng, onDone }: StationProps) => {
         </div>
       </div>
 
-      {phase === "ready" && <GoldButton onClick={smash}>Rzuć granatem!</GoldButton>}
+      {phase === "ready" && <ActionButton onClick={smash}>Rzuć granatem!</ActionButton>}
       {phase === "smashed" && (
         <div className="text-center animate-fade-in-up flex flex-col items-center gap-3">
           <p className="text-sm uppercase tracking-widest text-amber-300">Rozsypanych pestek</p>
           <p className="text-6xl font-black text-rose-200 tabular-nums">{shown}</p>
           {shown === fate.count && (
-            <GoldButton
+            <PrimaryButton
               onClick={() => onDone({ emoji: "💥", headline: `${fate.count} pestek szczęścia`, text: tier(fate.count) })}
             >
               Odbierz winogrono
-            </GoldButton>
+            </PrimaryButton>
           )}
         </div>
       )}

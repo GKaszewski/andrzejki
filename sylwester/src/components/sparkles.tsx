@@ -58,8 +58,9 @@ export const Sparkles = () => {
           ctx.stroke();
         }
       }
-      raf = requestAnimationFrame(render);
+      if (!still) raf = requestAnimationFrame(render);
     };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     render();
     return () => {
       cancelAnimationFrame(raf);

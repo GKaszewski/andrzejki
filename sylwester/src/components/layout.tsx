@@ -16,22 +16,21 @@ export const Layout = ({ children, title, subtitle, back = true }: LayoutProps) 
     {back && (
       <button
         onClick={() => navigate()}
-        className="fixed top-4 left-4 z-50 h-11 px-4 flex items-center gap-1 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-sm hover:bg-white/20 transition-all"
+        className="fixed top-4 left-4 z-50 h-11 !px-4 !py-0 flex items-center gap-1 text-sm aero-btn aero-btn-glass"
         aria-label="Wróć do winogron"
       >
-        ← 🍇
+        ← Winogrona
       </button>
     )}
 
     {title && (
       <header className="relative z-10 w-full max-w-md text-center pt-16 pb-4">
         {subtitle && (
-          <p className="text-xs uppercase tracking-[0.3em] text-amber-200/70 mb-2">{subtitle}</p>
+          <p className="text-sm font-semibold text-sky-200/90 mb-1 [text-shadow:0_1px_2px_#000]">{subtitle}</p>
         )}
-        <h1 className="text-3xl font-black tracking-wide text-transparent bg-clip-text bg-linear-to-b from-amber-100 via-amber-300 to-amber-600 drop-shadow-lg">
+        <h1 className="text-4xl font-bold tracking-tight aero-title">
           {title}
         </h1>
-        <div className="h-px w-32 bg-linear-to-r from-transparent via-amber-400 to-transparent mx-auto mt-3" />
       </header>
     )}
 
@@ -39,6 +38,6 @@ export const Layout = ({ children, title, subtitle, back = true }: LayoutProps) 
       {children}
     </main>
 
-    <footer className="relative z-10 pt-8 text-xs text-amber-200/40">Sylwester 2026 → 2027</footer>
+    <footer className="relative z-10 pt-8 text-xs text-sky-200/40">Sylwester 2026 → 2027</footer>
   </div>
 );

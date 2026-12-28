@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GoldButton, Hint } from "@/components/ui";
+import { PrimaryButton, Hint } from "@/components/ui";
 import { chime, pop, unlockAudio, vibrate } from "@/lib/audio";
 import { MONTHS } from "@/lib/time";
 import type { StationProps } from "./types";
@@ -128,7 +128,7 @@ export const Kolumbia = ({ rng, onDone }: StationProps) => {
             <div className="absolute -left-3 top-1/2 w-6 h-6 rounded-full bg-indigo-950" />
             <div className="absolute -right-3 top-1/2 w-6 h-6 rounded-full bg-indigo-950" />
           </div>
-          <GoldButton
+          <PrimaryButton
             onClick={() =>
               onDone({
                 emoji: "🧳",
@@ -138,7 +138,7 @@ export const Kolumbia = ({ rng, onDone }: StationProps) => {
             }
           >
             Odbierz winogrono
-          </GoldButton>
+          </PrimaryButton>
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, GoldButton } from "@/components/ui";
+import { ActionButton, Card, PrimaryButton } from "@/components/ui";
 import { chime, unlockAudio } from "@/lib/audio";
 import type { StationProps } from "./types";
 
@@ -34,7 +34,7 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
               {fate.blessing}
             </p>
           </Card>
-          <GoldButton
+          <ActionButton
             onClick={() => {
               unlockAudio();
               chime();
@@ -42,7 +42,7 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
             }}
           >
             Wyrecytowane ✓
-          </GoldButton>
+          </ActionButton>
         </>
       ) : (
         <div className="flex flex-col items-center gap-4 animate-fade-in-up text-center">
@@ -51,9 +51,9 @@ export const Bulgaria = ({ rng, onDone }: StationProps) => {
             Według bułgarskiej tradycji poklepana osoba jest ci teraz winna <b>cukierka albo monetę</b>. Idź po
             zapłatę!
           </p>
-          <GoldButton onClick={() => onDone({ emoji: "🌿", headline: "Surwa, surwa!", text: fate.prophecy })}>
+          <PrimaryButton onClick={() => onDone({ emoji: "🌿", headline: "Surwa, surwa!", text: fate.prophecy })}>
             Odbierz winogrono
-          </GoldButton>
+          </PrimaryButton>
         </div>
       )}
     </div>
