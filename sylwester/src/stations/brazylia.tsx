@@ -1,0 +1,87 @@
+import { useState } from "react";
+import { GoldButton } from "@/components/ui";
+import { pop, unlockAudio, vibrate } from "@/lib/audio";
+import type { StationProps } from "./types";
+
+const COLORS = [
+  { name: "czerwony", hex: "#ef4444", emoji: "🟥", text: "Miłość i namiętność. W lutym walentynki przestaną być wymówką do Netflixa." },
+  { name: "żółty", hex: "#facc15", emoji: "🟨", text: "Pieniądze i dobrobyt. W lutym portfel zrobi się grubszy – i nie od paragonów." },
+  { name: "biały", hex: "#f8fafc", emoji: "⬜", text: "Spokój i harmonia. Luty bez dram – nawet grupowy czat da ci odpocząć." },
+  { name: "zielony", hex: "#22c55e", emoji: "🟩", text: "Zdrowie i nadzieja. W lutym ciało podziękuje ci za to, co zrobisz w styczniu." },
+  { name: "różowy", hex: "#f472b6", emoji: "🩷", text: "Czułość i przyjaźń. W lutym ktoś okaże ci więcej serca, niż się spodziewasz." },
+  { name: "pomarańczowy", hex: "#f97316", emoji: "🟧", text: "Sukces i energia. Luty to miesiąc na projekt, który odkładasz od lat." },
+  { name: "niebieski", hex: "#3b82f6", emoji: "🟦", text: "Podróże i spokój ducha. W lutym poczujesz zew lotniska." },
+  { name: "fioletowy", hex: "#a855f7", emoji: "🟪", text: "Inspiracja i odrobina magii. W lutym wpadnie ci do głowy pomysł roku." },
+];
+
+const SEG = 360 / COLORS.length;
+const gradient = `conic-gradient(${COLORS.map((c, i) => `${c.hex} ${i * SEG}deg ${(i + 1) * SEG}deg`).join(",")})`;
+
+export const Brazylia = ({ rng, onDone }: StationProps) => {
+  const [fate] = useState(() => {
+    const index = rng.int(0, COLORS.length - 1);
+    const jitter = rng.int(-15, 15);
+    return { index, rotation: 360 * 6 - (index * SEG + SEG / 2) + jitter };
+  });
+  const [spun, setSpun] = useState(false);
+  const [landed, setLanded] = useState(false);
+  const color = COLORS[fate.index];
+
+  const spin = () => {
+    unlockAudio();
+    setSpun(true);
+    // tick sounds slowing down
+    let delay = 40;
+    let t = 0;
+    while (t < 3800) {
+      setTimeout(pop, t);
+      t += delay;
+      delay *= 1.12;
+    }
+    setTimeout(() => {
+      setLanded(true);
+      vibrate([50, 30, 50]);
+    }, 4300);
+  };
+
+  return (
+    <div className="flex flex-col items-center gap-6 w-full">
+      <p className="text-center text-indigo-100">Jaki kolor bielizny zapewni ci szczęście w 2027?</p>
+      <div className="relative w-72 h-72">
+        <div className="absolute left-1/2 -top-3 -translate-x-1/2 z-10 w-0 h-0 border-x-[14px] border-x-transparent border-t-[26px] border-t-amber-300 drop-shadow-lg" />
+        <div
+          className="w-full h-full rounded-full border-8 border-amber-200/80 shadow-[0_0_40px_rgba(251,191,36,0.3)]"
+          style={{
+            background: gradient,
+            transform: `rotate(${spun ? fate.rotation : 0}deg)`,
+            transition: "transform 4.2s cubic-bezier(0.15, 0.85, 0.25, 1)",
+          }}
+        />
+        <div className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-indigo-950 border-4 border-amber-200 flex items-center justify-center text-2xl">
+          🩲
+        </div>
+      </div>
+
+      {!spun && <GoldButton onClick={spin}>Zakręć kołem</GoldButton>}
+      {landed && (
+        <div className="text-center animate-fade-in-up flex flex-col items-center gap-4">
+          <p className="text-sm uppercase tracking-widest text-amber-300">Twój kolor na 2027</p>
+          <p className="text-4xl font-black uppercase" style={{ color: color.hex }}>
+            {color.name}
+          </p>
+          <p className="text-indigo-100">{color.text.split(".")[0]}.</p>
+          <p className="text-sm text-indigo-200/80">
+            Masz go teraz na sobie? Działa od razu. Nie masz? Nikt nie sprawdzi. 😇
+          </p>
+          <GoldButton
+            onClick={() =>
+              onDone({ emoji: color.emoji, headline: `Kolor roku: ${color.name}`, text: color.text })
+            }
+          >
+            Odbierz winogrono
+          </GoldButton>
+        </div>
+      )}
+    </div>
+  );
+};
