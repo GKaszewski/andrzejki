@@ -67,18 +67,21 @@ export const Kolumbia = ({ rng, onDone }: StationProps) => {
             Złap walizkę i obiegnij kwartał! Stukaj jak najszybciej.
           </p>
           <button onClick={run} className="relative w-64 h-64 rounded-xl">
-            <div className="absolute inset-6 rounded-lg border-4 border-dashed border-amber-200/30 flex items-center justify-center text-6xl">
+            <div className="!absolute inset-6 aero-glass flex items-center justify-center text-6xl">
               🏘️
             </div>
-            <span
-              className="absolute text-4xl transition-all duration-150"
+            <img
+              src="/art/kolumbia-suitcase.webp"
+              alt="Walizka"
+              width={56}
+              height={56}
+              draggable={false}
+              className="absolute w-14 h-14 transition-all duration-150 select-none pointer-events-none"
               style={{
-                left: `calc(${pos.x * 100}% - ${pos.x * 2.5}rem)`,
-                top: `calc(${pos.y * 100}% - ${pos.y * 2.5}rem)`,
+                left: `calc(${pos.x * 100}% - ${pos.x * 3.5}rem)`,
+                top: `calc(${pos.y * 100}% - ${pos.y * 3.5}rem)`,
               }}
-            >
-              🧳
-            </span>
+            />
           </button>
           <div className="w-64 h-2 rounded-full bg-white/10 overflow-hidden">
             <div className="h-full bg-linear-to-b from-sky-200 to-sky-500 transition-all" style={{ width: `${(steps / LAPS) * 100}%` }} />
@@ -89,7 +92,7 @@ export const Kolumbia = ({ rng, onDone }: StationProps) => {
         <div className="flex flex-col items-center gap-6 animate-fade-in-up w-full">
           <p className="text-sky-100 font-bold">Okrążenie zaliczone! Twój bilet:</p>
           <div className="relative w-full rounded-xl bg-[#fffbeb] text-stone-800 shadow-2xl overflow-hidden rotate-[-2deg]">
-            <div className="bg-amber-500 text-indigo-950 px-4 py-2 font-black tracking-wider flex justify-between">
+            <div className="aero-btn-aqua !rounded-none text-white px-4 py-2 font-black tracking-wider flex justify-between [text-shadow:0_1px_2px_rgba(0,30,80,0.9)]">
               <span>BOARDING PASS</span>
               <span>✈ 2027</span>
             </div>
