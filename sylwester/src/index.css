@@ -98,9 +98,10 @@ button {
   transition: filter .15s, transform .1s;
 }
 .aero-btn::before {
-  content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: 2px; height: 46%;
+  /* the shine stays above the letters: over the text it would wash white text out */
+  content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: 2px; height: 34%;
   border-radius: 999px 999px 40% 40%;
-  background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.08));
+  background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0));
   pointer-events: none;
 }
 .aero-btn:hover:not(:disabled) { filter: brightness(1.1); }
@@ -109,13 +110,13 @@ button {
 .aero-btn-aqua {
   border-color: rgba(0, 50, 110, 0.9);
   text-shadow: 0 1px 2px rgba(0, 30, 80, 0.9);
-  background: linear-gradient(180deg, #7fdcff 0%, #2aa6ec 50%, #0a64b4 51%, #1590dd 100%);
+  background: linear-gradient(180deg, #6fd2fb 0%, #1b88d0 22%, #1279c4 50%, #0a5aa3 51%, #1383cf 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -3px 8px rgba(120,230,255,0.5), 0 3px 10px rgba(0,30,80,0.6), 0 0 16px rgba(60,180,255,0.45);
 }
 .aero-btn-green {
   border-color: rgba(10, 80, 20, 0.9);
   text-shadow: 0 1px 2px rgba(0, 50, 5, 0.9);
-  background: linear-gradient(180deg, #b8ff8a 0%, #4cd23e 50%, #1a8a17 51%, #3cc22f 100%);
+  background: linear-gradient(180deg, #8ee86c 0%, #2f9e26 22%, #21901b 50%, #136d11 51%, #28a021 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -3px 8px rgba(190,255,140,0.5), 0 3px 10px rgba(0,40,10,0.6), 0 0 18px rgba(110,255,90,0.4);
 }
 .aero-btn-glass {
